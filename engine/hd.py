@@ -12,9 +12,17 @@ HERE = Path(__file__).resolve().parent; HOME = HERE.parent; sys.path.insert(0, s
 MODEL = "realesrgan-x4plus-anime"; BATCH = 24; TRIAL = 2; PAGE_LIMIT = float(os.environ.get("TOF_HD_LIMIT", 4))  # seconds a page: past this, all pages would take over 3.5 hours
 QUIET = 0x08000000 | (0x4000 if os.name == "nt" else 0)  # no console window, below-normal priority
 TOOLS = HOME / "upscaler"
+RUNTIME = "https://aka.ms/vc14/vc_redist.x64.exe"
+NEEDS = "HD textures need Microsoft's free Visual C++ runtime, which is not on this PC. Microsoft's installer: " + RUNTIME
 
 
 class HdError(Exception): pass
+
+
+def ready():
+    """The upscaler uses vcomp140.dll. Microsoft's license does not let this project pass that file on, so it comes from Microsoft's own installer."""
+    try: ctypes.WinDLL("vcomp140.dll"); return True
+    except OSError: return False
 
 
 def folder(home): return Path(home) / "assets" / "textures" / "hd" / "on"  # r3 looks for assets/textures/hd/<name>; its menu shows the name
@@ -81,6 +89,7 @@ def from_play(home, inp):
 
 def run(home, disc, say, wait=lambda: None):
     """Make every page that is missing. say(done, total, text); wait() may block or raise to stop."""
+    if not ready(): raise HdError(NEEDS)
     out = folder(home); out.mkdir(parents=True, exist_ok=True); tmp = out.parent.parent / "work"; shutil.rmtree(tmp, ignore_errors=True)
     inp, bi, bo = tmp / "in", tmp / "batch", tmp / "made"
     for d in (inp, bi, bo): d.mkdir(parents=True)

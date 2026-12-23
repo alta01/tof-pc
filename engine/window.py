@@ -66,6 +66,9 @@ class App(tk.Tk):
     # ---- progress
     def begin(self):
         if self.steam.get() and steam.running(): return messagebox.showinfo("Steam is open", "Please exit Steam from its own menu, then press Install again. Or untick the Steam option.", parent=self)
+        if self.hd.get() and not hd.ready():
+            if messagebox.askyesno("HD textures need one more thing", hd.NEEDS + "\n\nDownload it now? Run it, then press Install again. Or untick the HD textures.", parent=self): os.startfile(hd.RUNTIME)
+            return
         self.page.destroy(); self.page = p = ttk.Frame(self.body); p.grid(); p.columnconfigure(0, weight=1)
         self.name, self.what = tk.StringVar(value="Starting"), tk.StringVar()
         ttk.Label(p, textvariable=self.name, font=("Segoe UI Semibold", 13)).grid(sticky="w")

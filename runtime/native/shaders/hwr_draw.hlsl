@@ -279,7 +279,7 @@ uint ps_main(VSOut i) : SV_Target {
         return src | ((bits & MB_MASK_SET) != 0u ? 0x8000u : 0u);
     }
     if (kind == K_PIXEL) {
-        rgb = (uint)p.v0.z; // poly.c segment(): hwr.c ran the DDA, one record per plotted pixel
+        rgb = (uint)p.v0.z; // poly.c line_walk(): hwr.c ran it, one record per plotted pixel
     } else if (kind == K_RECT) {
         // rect.c raster_rect: pixel (i, j) samples ((u + i) & 0xFF, (v + j) & 0xFF); flips are refused by hwr.c
         int ii = x - p.v0.x, jj = y - p.v0.y;

@@ -21,7 +21,7 @@
  * atomic group (reads checked once, before any piece writes).
  *
  * Exactness (vs pixel.c / poly.c / rect.c): coverage, interpolation, texel fetch, modulation, dither, blending and the
- * mask bit are integer code in the pixel shader; lines run the poly.c DDA here and draw one record per plotted pixel;
+ * mask bit are integer code in the pixel shader; lines run poly.c's line_walk here and draw one record per plotted pixel;
  * a quad whose two triangles overlap (folded) is split into two records in order. Rectangle flips (rect.c refuses
  * them), texture depth 3, GP0 A0 uploads under E6 and unknown kinds resync ("unsupported").
  *
@@ -645,7 +645,7 @@ static int do_rect(const GcFrame *f, const GcCmd *c) {
     return 0;
 }
 
-/* poly.c segment(), the same DDA, one HK_PIXEL record per plotted pixel inside the drawing area and VRAM. */
+/* One HK_PIXEL record per pixel of poly.c's line_walk() inside the drawing area and VRAM. */
 static void pixel_record(const GcCmd *c, s32 x, s32 y, u32 rgb, u32 flags) {
     if (c->hud) x = squeeze_x(x, c->hud_x);
     Box b = {x, y, x, y};
@@ -661,51 +661,17 @@ static void pixel_record(const GcCmd *c, s32 x, s32 y, u32 rgb, u32 flags) {
     commit(1, &b, ((flags & R_SEMI) || c->st.mask_check) ? 1 : 0);
 }
 
-static i64 line_step(i64 d, i64 k, int frac) {
-    i64 s = d * ((i64)1 << frac);
-    if (s < 0) s -= k - 1;
-    else if (s > 0) s += k - 1;
-    return s / k;
-}
-
-static void segment(const GcCmd *c, RVert a, RVert b, u32 flags) {
-    i64 dx = (i64)b.x - a.x, dy = (i64)b.y - a.y;
-    i64 adx = dx < 0 ? -dx : dx, ady = dy < 0 ? -dy : dy;
-    i64 k = adx > ady ? adx : ady;
-    if (adx >= 1024 || ady >= 512) return;
-    if (k && a.x >= b.x) {
-        RVert tmp = a;
-        a = b;
-        b = tmp;
-        dx = -dx;
-        dy = -dy;
-    }
-    const i64 half = (i64)1 << 31, chalf = (i64)1 << 11;
-    i64 x = ((i64)a.x << 32) + half - 1024, y = ((i64)a.y << 32) + half - 1024;
-    i64 sx = 0, sy = 0, cc[3], sc[3] = {0, 0, 0};
-    if (dy < 0) y -= 1024;
-    for (int i = 0; i < 3; i++) cc[i] = ((i64)((a.rgb >> (8 * i)) & 0xFFu) << 12) + chalf;
-    if (k) {
-        sx = line_step(dx, k, 32);
-        sy = line_step(dy, k, 32);
-        if (flags & R_GOURAUD)
-            for (int i = 0; i < 3; i++)
-                sc[i] = line_step((i64)((b.rgb >> (8 * i)) & 0xFFu) - (i64)((a.rgb >> (8 * i)) & 0xFFu), k, 12);
-    }
-    for (i64 i = 0; i <= k; i++) {
-        u32 rgb = 0;
-        for (int j = 0; j < 3; j++) rgb |= (u32)((cc[j] >> 12) & 0xFF) << (8 * j);
-        pixel_record(c, (s32)(x >> 32), (s32)(y >> 32), rgb, flags);
-        x += sx;
-        y += sy;
-        for (int j = 0; j < 3; j++) cc[j] += sc[j];
-    }
+typedef struct { const GcCmd *c; u32 flags; } LineInk;
+static void line_pixel(void *ctx, s32 x, s32 y, u32 rgb) {
+    const LineInk *ink = ctx;
+    pixel_record(ink->c, x, y, rgb, ink->flags);
 }
 
 static int do_line(const GcFrame *f, const GcCmd *c) {
     const RVert *v = &f->vert[c->vert_off];
     if (c->nvert < 2) return RS_UNSUPPORTED;
-    for (u32 i = 0; i + 1 < c->nvert; i++) segment(c, v[i], v[i + 1], c->flags & ~(u32)R_TEX);
+    LineInk ink = {c, c->flags & ~(u32)R_TEX};
+    for (u32 i = 0; i + 1 < c->nvert; i++) line_walk(v[i], v[i + 1], (c->flags & R_GOURAUD) != 0, line_pixel, &ink);
     return 0;
 }
 

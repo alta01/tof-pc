@@ -8,14 +8,14 @@ This is an unofficial fan project. It is not made or approved by Square Enix.
 
 ## Install
 
-1. Download the zip from this repository's Releases page and unzip it anywhere.
+1. Download the zip from this repository's Releases page and unzip it anywhere. (The first release is not up yet.)
 2. Double-click `Install.cmd`.
 3. Choose your disc image and a folder, then press Install. It takes a few minutes.
 4. Press Play. Later, use the desktop shortcut, or `Play.cmd` in the game's folder.
 
 Windows may say "Windows protected your PC", because the program is new and unsigned. Choose More info, then Run anyway. If there is no such button, Smart App Control is on and blocks it.
 
-You need 64-bit Windows 10 or 11, a graphics card with Direct3D 12 and about 700 MB of space. HD textures need more; the installer shows how much.
+You need 64-bit Windows 10 or 11, a graphics card with Direct3D 12 and about 700 MB of space. HD textures need more; the installer shows how much. They also need Microsoft's free [Visual C++ runtime](https://aka.ms/vc14/vc_redist.x64.exe), which most PCs already have.
 
 ## What you can change
 
@@ -33,6 +33,12 @@ Your saves and settings are in the `user` folder of the game.
 
 Turn on "Debug tools" in the launcher, make the problem happen again, and say what you did. Please never attach disc files, saves, save states or memory dumps.
 
+## Change it, or help
+
+Fork it and do what you like. Fixes and new features are welcome as pull requests; [CONTRIBUTING.md](CONTRIBUTING.md) says how to build your changes and what happens to a pull request.
+
 ## Licenses
 
-The programs that come with the installer keep their own licenses; see the `LICENSES` folder. No license has been chosen yet for this project's own code.
+This project's own code is under the [MIT License](LICENSE): use it, change it, share it, fork it, sell it. Keep the license text with it.
+
+Parts made by others keep their own licenses; see the `LICENSES` folder. None of this covers the game itself. Threads of Fate belongs to Square Enix, and so does the game program the installer builds from your disc: please do not share that.

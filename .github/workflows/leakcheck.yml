@@ -10,7 +10,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: change
+          persist-credentials: false
+      # A pull request is checked with the main branch's checker and exceptions, not its own copy.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -I leakcheck.py text .
+      - run: python -I trusted/leakcheck.py text change

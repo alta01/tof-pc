@@ -1,0 +1,8 @@
+runtime/native/shaders/crt_lottes.hlsl is Timothy Lottes' CRT shader, ported to HLSL from
+https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-lottes.slang
+
+Its header, kept in the file, says:
+
+    PUBLIC DOMAIN CRT STYLED SCAN-LINE SHADER
+    by Timothy Lottes
+    [...] Please take and use, change, or whatever.

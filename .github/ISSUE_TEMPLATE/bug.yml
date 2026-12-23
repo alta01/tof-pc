@@ -1,0 +1,26 @@
+name: Something does not work
+description: The installer, the game or a mod
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please never attach disc files, saves, save states or memory dumps. Screenshots are fine. Logs can hold your Windows user name: take it out first."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do just before?
+      description: Turning on "Debug tools" in the launcher and making it happen again helps.
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows version and graphics card
+    validations:
+      required: true

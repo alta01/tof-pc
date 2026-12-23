@@ -40,6 +40,9 @@ void raster_upload(s32 x, s32 y, s32 w, s32 h, const u16 *px); /* GP0 A0, honour
 /* poly.c (Track C) */
 void raster_poly(const RVert *v, int n, u32 flags, const RTex *t); /* GP0 20-3F, n = 3 or 4 */
 void raster_line(const RVert *v, int n, u32 flags, const RTex *t); /* GP0 40-5F, n >= 2 (polyline); t: semi only */
+/* One line segment's pixels in drawing order, before clipping; shared with hwr.c. */
+typedef void (*LinePlot)(void *ctx, s32 x, s32 y, u32 rgb);
+void line_walk(RVert a, RVert b, int gouraud, LinePlot plot, void *ctx);
 
 /* pixel.c (Track B) */
 u16 pix_texel(const RTex *t, u32 u, u32 v);   /* E2 window applied; returns the 16-bit texel (CLUT resolved) */

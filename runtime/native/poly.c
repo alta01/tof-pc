@@ -117,55 +117,49 @@ void raster_poly(const RVert *v, int n, u32 flags, const RTex *t) {
  * 511 in y is not drawn. Lines are never textured. Dithering and semi transparency are the pixel
  * stage's, as for polygons.
  *
- * The stepping is a DDA over k = max(|dx|, |dy|) steps with 32 fraction bits, the end points
- * swapped so that it runs left to right (and its colours with them), and each step rounded away
- * from zero (Mednafen's PS1 line setup, also DuckStation's). For an axis-aligned segment this is
- * exactly the pixels between the end points, inclusive, with no choice left to make; that case is
- * what tests/frame_oracle.py derives independently. PINNED ONLY: which pixels a diagonal segment
- * hits and the per-pixel gouraud colour (12 fraction bits per 8-bit channel) are not in psx-spx;
- * they follow those emulators and are covered by frame hashes, not by the oracle. */
-static i64 line_step(i64 d, i64 k, int frac) { /* (d << frac) / k, rounded away from zero; k > 0 */
-    i64 s = d * ((i64)1 << frac);
-    if (s < 0) s -= k - 1;
-    else if (s > 0) s += k - 1;
-    return s / k;
+ * One pixel per step along the longer axis. The other coordinate is the nearest pixel, and an exact half goes to the
+ * smaller one. A segment runs left to right, and its colours travel with its end points. For an axis-aligned segment
+ * this is exactly the pixels between the end points, inclusive; that case is what tests/frame_oracle.py derives
+ * independently. PINNED ONLY: the pixels of other slopes and the gouraud steps are not in psx-spx; they are covered by
+ * test_poly.py and frame hashes. */
+static i64 nearest_low(i64 num, i64 den) { return floordiv(2 * num + den - 1, 2 * den); }
+
+/* A colour channel's change per step in 1/4096 levels, its size rounded up. */
+static i64 level_step(u32 from, u32 to, i64 k) {
+    i64 size = ((from < to ? to - from : from - to) * (i64)4096 + k - 1) / k;
+    return from < to ? size : -size;
 }
 
-static void segment(RVert a, RVert b, u32 flags, const RTex *t) {
-    i64 dx = (i64)b.x - a.x, dy = (i64)b.y - a.y;
-    i64 adx = dx < 0 ? -dx : dx, ady = dy < 0 ? -dy : dy;
-    i64 k = adx > ady ? adx : ady;
-    if (adx >= 1024 || ady >= 512) return; /* "more than 1023 / 511 apart" */
-    if (k && a.x >= b.x) { /* run left to right: swap the end points and their colours */
-        RVert tmp = a;
-        a = b;
-        b = tmp;
-        dx = -dx;
-        dy = -dy;
+void line_walk(RVert a, RVert b, int gouraud, LinePlot plot, void *ctx) {
+    i64 w = b.x > a.x ? (i64)b.x - a.x : (i64)a.x - b.x, h = b.y > a.y ? (i64)b.y - a.y : (i64)a.y - b.y;
+    i64 steps = w > h ? w : h;
+    if (w >= 1024 || h >= 512) return; /* "more than 1023 / 511 apart" */
+    if (!steps) {
+        plot(ctx, a.x, a.y, a.rgb);
+        return;
     }
-    const i64 half = (i64)1 << 31, chalf = (i64)1 << 11;
-    i64 x = ((i64)a.x << 32) + half - 1024, y = ((i64)a.y << 32) + half - 1024;
-    i64 sx = 0, sy = 0, c[3], sc[3] = {0, 0, 0};
-    if (dy < 0) y -= 1024;
-    for (int i = 0; i < 3; i++) c[i] = ((i64)((a.rgb >> (8 * i)) & 0xFFu) << 12) + chalf;
-    if (k) {
-        sx = line_step(dx, k, 32);
-        sy = line_step(dy, k, 32);
-        if (flags & R_GOURAUD)
-            for (int i = 0; i < 3; i++)
-                sc[i] = line_step((i64)((b.rgb >> (8 * i)) & 0xFFu) - (i64)((a.rgb >> (8 * i)) & 0xFFu), k, 12);
+    RVert from = a.x < b.x ? a : b, to = a.x < b.x ? b : a;
+    for (i64 i = 0; i <= steps; i++) {
+        u32 rgb = from.rgb;
+        if (gouraud) {
+            rgb = 0;
+            for (int ch = 0; ch < 24; ch += 8) {
+                u32 c0 = (from.rgb >> ch) & 0xFFu, c1 = (to.rgb >> ch) & 0xFFu;
+                rgb |= (u32)((c0 * 4096 + 2048 + i * level_step(c0, c1, steps)) / 4096) << ch;
+            }
+        }
+        plot(ctx, from.x + (s32)nearest_low(i * ((i64)to.x - from.x), steps), from.y + (s32)nearest_low(i * ((i64)to.y - from.y), steps), rgb);
     }
-    for (i64 i = 0; i <= k; i++) {
-        u32 rgb = 0;
-        for (int j = 0; j < 3; j++) rgb |= (u32)((c[j] >> 12) & 0xFF) << (8 * j);
-        pix_plot((s32)(x >> 32), (s32)(y >> 32), rgb, 0, flags, t);
-        x += sx;
-        y += sy;
-        for (int j = 0; j < 3; j++) c[j] += sc[j];
-    }
+}
+
+typedef struct { u32 flags; const RTex *t; } LineInk;
+static void line_pixel(void *ctx, s32 x, s32 y, u32 rgb) {
+    const LineInk *ink = ctx;
+    pix_plot(x, y, rgb, 0, ink->flags, ink->t);
 }
 
 void raster_line(const RVert *v, int n, u32 flags, const RTex *t) {
     if (n < 2) rt_abort("poly: line with %d vertices (want 2 or more)", n);
-    for (int i = 0; i + 1 < n; i++) segment(v[i], v[i + 1], flags & ~(u32)R_TEX, t);
+    LineInk ink = {flags & ~(u32)R_TEX, t};
+    for (int i = 0; i + 1 < n; i++) line_walk(v[i], v[i + 1], (flags & R_GOURAUD) != 0, line_pixel, &ink);
 }
