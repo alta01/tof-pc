@@ -54,9 +54,10 @@ _C_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # costumes (native/dress.c). "ram8" = the larger-RAM heap (plan 009 D2): ASSIST_RAM8 (native/assist.h) is the
 # compile-time RT_RAM_SIZE != 0x200000u, so it is never on in a 2 MB build. A ram8 row is wrapped only in the ram8
 # tree (recompile with ram_edge_path, `--ram-edge`); every other tree skips it, so the default tree stays byte-identical.
-# "air_form" = Rue changes form in mid-air.
+# "air_form" = Rue changes form in mid-air. "bundles" = any mod that changes the size of a character bundle.
 ASSIST_GATES = {"on": "g_assist.on", "dev_mode": "g_assist.dev_mode", "maya": "g_assist.maya", "models": "models_on()",
-                "dress": "dress_on()", "ram8": "ASSIST_RAM8", "air_form": "g_assist.air_form"}
+                "dress": "dress_on()", "ram8": "ASSIST_RAM8", "air_form": "g_assist.air_form",
+                "bundles": "(models_on() || dress_on())"}
 
 
 def _assist_rows(path, ram8=False):

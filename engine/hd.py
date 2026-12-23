@@ -9,6 +9,7 @@ there are skipped, so stopping at any moment loses nothing.
 import ctypes, json, os, shutil, struct, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; HOME = HERE.parent; sys.path.insert(0, str(HERE))
+WORKER = "Local\\tof-pc-hd"  # the background worker's mutex, the same in every release
 MODEL = "realesrgan-x4plus-anime"; BATCH = 24; TRIAL = 2; PAGE_LIMIT = float(os.environ.get("TOF_HD_LIMIT", 4))  # seconds a page: past this, all pages would take over 3.5 hours
 QUIET = 0x08000000 | (0x4000 if os.name == "nt" else 0)  # no console window, below-normal priority
 TOOLS = HOME / "upscaler"
@@ -42,14 +43,41 @@ def index(home):
     return len(ks)
 
 
-def playing(home, hold=False):
-    """The game's lock: play.py holds it while the game runs."""
-    k = ctypes.WinDLL("kernel32", use_last_error=True); k.CreateMutexW.restype = k.OpenMutexW.restype = ctypes.c_void_p
-    name = "Local\\tof-pc-" + str(Path(home).resolve()).lower().replace("\\", "/")[-200:]
-    if hold: return k.CreateMutexW(None, 0, name)
+def held(name):
+    k = ctypes.WinDLL("kernel32", use_last_error=True); k.OpenMutexW.restype = ctypes.c_void_p
     h = k.OpenMutexW(0x100000, 0, name)
     if h: k.CloseHandle(ctypes.c_void_p(h))
     return bool(h)
+
+
+def playing(home, hold=False):
+    """The game's lock: play.py holds it while the game runs."""
+    name = "Local\\tof-pc-" + str(Path(home).resolve()).lower().replace("\\", "/")[-200:]
+    if not hold: return held(name)
+    k = ctypes.WinDLL("kernel32", use_last_error=True); k.CreateMutexW.restype = ctypes.c_void_p
+    return k.CreateMutexW(None, 0, name)
+
+
+def working(): return held(WORKER)
+
+
+def stop_flag(home): return Path(home) / "user" / "hd-stop"
+
+
+def stop(home, say=lambda text: None, check=lambda: None, limit=120):
+    """Ask the background worker to stop, and wait until it has. -> False if it is still running after limit seconds: a worker of an
+    older release does not know the flag. check() may raise to give up. No process is ever killed."""
+    if not working(): return True
+    flag = stop_flag(home); flag.parent.mkdir(parents=True, exist_ok=True); t0 = time.time(); told = -1
+    try:
+        while working():
+            if not flag.exists(): flag.write_text("stop\n")  # again if need be: a worker just starting clears an old flag, maybe after ours
+            check(); waited = time.time() - t0
+            if waited >= limit: return False
+            if int(waited // 15) != told: told = int(waited // 15); say("Waiting for the HD texture work in the background to stop (%d s) ..." % waited)
+            time.sleep(0.5)
+        return True
+    finally: flag.unlink(missing_ok=True)
 
 
 def whole(p):
@@ -125,13 +153,16 @@ def pending(home): return not (folder(home) / "scenery.done").exists() or any(mi
 
 
 def background():
-    k = ctypes.WinDLL("kernel32", use_last_error=True); k.CreateMutexW(None, 0, "Local\\tof-pc-hd")
+    k = ctypes.WinDLL("kernel32", use_last_error=True); k.CreateMutexW(None, 0, WORKER)
     if ctypes.get_last_error() == 183: return 0  # one worker at a time
-    k.SetPriorityClass(ctypes.c_void_p(-1), 0x4000)
+    k.SetPriorityClass(ctypes.c_void_p(-1), 0x4000); flag = stop_flag(HOME); flag.unlink(missing_ok=True)  # left by a Setup that was closed
     log = HOME / "user" / "hd.log"; log.parent.mkdir(exist_ok=True); rec = json.loads((HOME / "installed.json").read_text(encoding="utf-8"))
     def say(done, total, text): atomic(log, "%s\n%d %d\n%s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), done, total, text))
     def wait():
-        while playing(HOME): time.sleep(3)
+        while True:
+            if flag.exists(): raise HdError("Setup asked for it, to update the game.")
+            if not playing(HOME): return
+            time.sleep(3)
     try: wait(); run(HOME, rec["disc"], say, wait); return 0
     except (HdError, OSError) as e: say(0, 0, "stopped: %s" % e); return 1
 

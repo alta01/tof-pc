@@ -276,6 +276,11 @@ static u32 player_find(u32 id) {
     return 0;
 }
 
+int player_present(void) {
+    u32 scene = player_scene();
+    return scene && mem_r32(scene + 0x1c);
+}
+
 int player_can_return(void) {
     u32 scene = player_scene();
     return scene && player_prev && mem_r32(CUR_MAP) == player_map && mem_r32(scene + 0x1c) == player_set;

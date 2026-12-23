@@ -35,10 +35,12 @@ void pad_vsync(u32 frame);
  * TOF_WARP does. 1 = queued, 0 = refused (map > 0x27F). */
 int warp_request(u32 map);
 /* pad.c, the quick menu's "Play as Maya" row (TOF_PLAYER's hand-over, applied by the next pad_vsync).
+ * player_present: the scene has a player character (not so on the title screen and in its demo).
  * player_available: an actor with that character id is in the scene and is not the scene player.
  * player_can_return: the last hand-over is still current on the same map, so the pad can go back.
  * player_request(id): hand the pad to that character; id 0 = back to the player before the last hand-over.
  * 1 = queued, 0 = not possible now (no effect). */
+int player_present(void);
 int player_available(u32 id);
 int player_can_return(void);
 int player_request(u32 id);

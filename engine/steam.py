@@ -2,6 +2,7 @@
 list when it exits. This never starts or closes Steam. A copy of the old list is kept, and a list that cannot be reproduced exactly is left alone."""
 import os, shutil, struct, subprocess, time, zlib
 from pathlib import Path
+import places
 
 
 class SteamError(Exception): pass
@@ -16,7 +17,7 @@ def root():
 
 
 def running():
-    return "steam.exe" in subprocess.run(["tasklist", "/FI", "IMAGENAME eq steam.exe", "/NH"], capture_output=True, text=True, creationflags=0x08000000).stdout.lower()
+    return "steam.exe" in subprocess.run([places.system("tasklist.exe"), "/FI", "IMAGENAME eq steam.exe", "/NH"], capture_output=True, text=True, creationflags=0x08000000).stdout.lower()
 
 
 def account(steam):
