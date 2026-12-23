@@ -1,0 +1,7 @@
+{
+ "zig": {"url": "https://ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip", "sha256": "b03f477a1943673e02aca0f570e8030dffd536ce1f45cbc4d3326ec31159562e"},
+ "sdl": {"url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-devel-3.4.18-VC.zip", "sha256": "78d84602ae616cfe26b33a73b7d3b9b6b56e8a6650e53d92c9c6ca938f747acd"},
+ "python": {"url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only.tar.gz", "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81"},
+ "numpy": {"url": "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl", "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30"},
+ "upscaler": {"url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", "sha256": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d"}
+}

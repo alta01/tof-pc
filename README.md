@@ -8,10 +8,11 @@ This is an unofficial fan project. It is not made or approved by Square Enix.
 
 ## Install
 
-1. Download the zip from this repository's Releases page and unzip it anywhere. (The first release is not up yet.)
-2. Double-click `Install.cmd`.
-3. Choose your disc image and a folder, then press Install. It takes a few minutes.
-4. Press Play. Later, use the desktop shortcut, or `Play.cmd` in the game's folder.
+1. Download [ThreadsOfFatePC-Setup.exe](../../releases/latest/download/ThreadsOfFatePC-Setup.exe) and run it.
+2. Choose your disc image and a folder, then press Install. It takes a few minutes.
+3. Press Play. Later, use the desktop shortcut, or `Play.cmd` in the game's folder.
+
+To update, run a newer setup and choose the same folder. Your saves and settings stay.
 
 Windows may say "Windows protected your PC", because the program is new and unsigned. Choose More info, then Run anyway. If there is no such button, Smart App Control is on and blocks it.
 
