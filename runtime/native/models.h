@@ -72,6 +72,7 @@ extern const u32 costume_nswaps;
 
 /* assist.csv hooks (generated funcs.h declares them too). */
 void assist_modelchar(Cpu *c, AssistOrig orig); /* 800232a0, the character-cache acquire (a0 = character id) */
+void assist_bundleclose(Cpu *c, AssistOrig orig); /* 8001db6c, closes the gaps between character bundles */
 void assist_modelset(Cpu *c, AssistOrig orig);  /* 8002dcfc, the animation-set builder (a0 = actor, a1 = set) */
 void assist_modelreq(Cpu *c, AssistOrig orig);  /* 8002d5d4, the animation request (a0 = actor, a1 = id) */
 void assist_modelevt(Cpu *c, AssistOrig orig);  /* 8002eb48, the animation event walker (a0 = actor) */

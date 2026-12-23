@@ -219,7 +219,7 @@
  * Quick menu (qmenu.h, Q0; windowed live play): L3+R3 held ~1 s (with --pad-quit) or Tab opens an in-window menu and pauses the
  * game; the HANG deadline and the audio are held off while it is open. Never recorded, never changes guest state.
  *   TOF_QMENU_AUTO=<frame>:<ms>   TEST ONLY (env): open it at guest video frame <frame>, Resume after <ms> ms;
- *   TOF_QMENU_AUTO_ACTION=mark|quit|save:K|load:K   TEST ONLY: pick that row (slot K) instead of Resume.
+ *   TOF_QMENU_AUTO_ACTION=mark|quit|save:K|load:K|load:auto   TEST ONLY: pick that row (slot K) instead of Resume.
  * Save states (plan 002 S4, docs/SAVESTATES.md). A state belongs to its disc; an older build's state loads (migrated,
  * plan 005), a newer version's or another disc's is refused.
  *   --state-dir DIR     the quick menu's Save/Load rows use QMENU_SLOTS slots in DIR (slot<K>.state and a thumbnail
@@ -228,6 +228,11 @@
  *                       --autosave-keep N, default AUTOSAVE_KEEP, are kept), for repro and resume-crash. A frame where saving is refused is retried.
  *                       The state is taken in memory and written by a thread of its own (a stalled disk held the main
  *                       thread past the HANG deadline once in a gate run); while one is being written the next waits.
+ *   --auto-state FILE   the player's autosave: every --auto-state-secs N (default 60) of play a state over FILE, one file
+ *                       (frames without a player character, as on the title screen, do not count),
+ *                       taken and written as --autosave-secs does, with its .mods beside it. Works without --live and
+ *                       beside --autosave-secs. With --state-dir the quick menu's Load list has it as "Auto"; the Save
+ *                       list does not.
  *   --load-state-at N F TEST ONLY: at video frame N, load F in this process (as the menu's Load does).
  *   With --live, every save and load is recorded: DIR/savestates.txt gets one line per save, autosave and load
  *   ("<kind> n=<n> frame=<f> state=<copy> card=<copy> src=<file>"; copies of the state and of card 1 at that moment
@@ -238,7 +243,8 @@
  * clock, so two headless runs produce identical files. Exit codes: 0 ok, 2 usage/setup,
  * 3 rt_abort (also without --live), 4 boot_run: main returned, 7 unhandled exception (--live),
  * 8 hang (--live), the last two chosen not to collide with boot_run's 4 and 5,
- * 6 the window could not be created (the message is "r3: cannot open window"). */
+ * 6 the window could not be created (the message is "r3: cannot open window"), 77 this PC is not the one that built
+ * r3.exe (lock.h; checked before the command line is read). */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
@@ -263,6 +269,7 @@
 #include "hwr.h"
 #include "input.h"
 #include "live.h"
+#include "lock.h"
 #include "maya.h"
 #include "override.h"
 #include "present.h"
@@ -496,6 +503,10 @@ static const char *live_path;          /* --live DIR (the session's records and 
 static const char *card1_path;         /* --card1: copied beside each recorded state */
 static unsigned autosave_frames;       /* --autosave-secs * 60 (0 = off) */
 static u32 autosave_next;              /* video frame of the next autosave */
+static const char *auto_file;          /* --auto-state */
+static unsigned auto_file_frames = 60u * 60u; /* --auto-state-secs * 60 */
+static u32 auto_file_next;             /* video frame of the next write of auto_file */
+static u32 auto_file_seen;             /* video frame up to which auto_file_next is right */
 static unsigned autosave_keep = AUTOSAVE_KEEP; /* --autosave-keep */
 static unsigned auto_n[AUTOSAVE_KEEP_MAX]; /* copy numbers of the kept autosaves, newest last (0 = none) */
 static unsigned load_at;               /* --load-state-at (0 = off) */
@@ -506,6 +517,12 @@ static int loading_in_process;         /* load_now's: replaces a running game, s
 static u32 last_frame_seen;            /* for the menu's save hook */
 
 static void slot_path(int k, const char *ext, char *out, size_t n) { snprintf(out, n, "%s/slot%d.%s", state_dir, k + 1, ext); }
+
+static void autosave_restart(u32 frame) { /* the game (re)starts at frame: the next autosaves are a whole interval on */
+    autosave_next = frame + autosave_frames;
+    auto_file_next = frame + auto_file_frames;
+    auto_file_seen = frame;
+}
 
 static CRITICAL_SECTION records_lock; /* savestates.txt is appended by the main thread and the autosave thread */
 
@@ -563,6 +580,14 @@ static void write_thumb(const char *path) {
         fprintf(stderr, "r3: warning: cannot write %s\n", path);
 }
 
+static int autosave_settle(void);
+
+/* The state file behind row k of the quick menu's Load list. */
+static void load_path(int k, char *out, size_t n) {
+    if (k == QMENU_AUTO) snprintf(out, n, "%s", auto_file);
+    else slot_path(k, "state", out, n);
+}
+
 static int slot_describe(int k, char *buf, size_t n) {
     char path[1100], why[256];
     u32 frame = 0;
@@ -570,7 +595,11 @@ static int slot_describe(int k, char *buf, size_t n) {
     SYSTEMTIME ut, lt;
     unsigned secs;
     SsClass c;
-    slot_path(k, "state", path, sizeof path);
+    load_path(k, path, sizeof path);
+    if (k == QMENU_AUTO && autosave_settle()) { /* reading it now would stop the writer's rename */
+        snprintf(buf, n, "being written");
+        return 0;
+    }
     if (!GetFileAttributesExA(path, GetFileExInfoStandard, &fa)) {
         snprintf(buf, n, "empty");
         return 2;
@@ -625,11 +654,12 @@ static const char *slot_save(int k) {
 
 static const char *slot_thumb(int k) {
     static char path[1100];
+    if (k == QMENU_AUTO) return NULL;
     slot_path(k, "ppm", path, sizeof path);
     return path;
 }
 
-static const QmenuSlots slot_hooks = {slot_describe, slot_save, slot_thumb};
+static QmenuSlots slot_hooks = {slot_describe, slot_save, slot_thumb, 0}; /* has_auto: set with --auto-state */
 
 /* A load was refused (here, or rolled back after the unwind): the reason goes to the quick menu, which qmenu_poll opens
  * at the next frame-advancing VSync to show it (windowed; headless it is only in r3.log). */
@@ -652,6 +682,17 @@ static void load_now(const char *path) {
         load_notice("the game is busy, try again");
         return;
     }
+    if (auto_file) { /* path may be auto_file: the writer must be done with it before it is read */
+        int busy;
+        live_pause(1);
+        busy = autosave_settle();
+        live_pause(0);
+        if (busy) {
+            fprintf(stderr, "r3: cannot load %s: an autosave is still being written\n", path);
+            load_notice("an autosave is being written, try again");
+            return;
+        }
+    }
     if (boot_load_prepare(path, &frame, err, sizeof err)) {
         fprintf(stderr, "r3: state %s refused: %s\n", path, err);
         load_notice(err);
@@ -664,7 +705,8 @@ static void load_now(const char *path) {
     boot_load_state();
 }
 
-/* --autosave-secs: due at a frame-advancing VSync; a refused frame is retried at the next one. The main thread takes
+/* --autosave-secs (rolling copies in the live dir) and --auto-state (one file, written over): due at a frame-advancing
+ * VSync; a refused frame is retried at the next one. When both are due one state serves both. The main thread takes
  * the state and the card image in memory; autosave_thread writes them (tmp file, then rename) and, only once the state
  * is whole on disk, adds the savestates.txt line and drops the oldest kept autosave (a failed write keeps every good
  * one). One at a time: while one is written the next waits, up to AUTOSAVE_WAIT_MS, then tries again a frame later
@@ -679,7 +721,8 @@ static u8 auto_cards[2 * 131072]; /* card_images_take: slot 1's image first */
 typedef struct AutoJob {
     void *state, *card; /* auto_state and auto_cards: not the thread's to free */
     size_t state_len, card_len;
-    unsigned n; /* copy number */
+    const char *file; /* --auto-state's file; NULL = not due */
+    unsigned n; /* copy number of the rolling autosave; 0 = not due */
     u32 frame;
 } AutoJob;
 static volatile LONG auto_busy;
@@ -705,8 +748,7 @@ static int write_whole(const char *path, const void *p, size_t n) {
     return 0;
 }
 
-static DWORD WINAPI autosave_thread(void *arg) {
-    AutoJob *j = (AutoJob *)arg;
+static void write_copy(const AutoJob *j) {
     char path[1100];
     int card_kept = 0;
     snprintf(path, sizeof path, "%s/state-%u.mcd", live_path, j->n);
@@ -728,6 +770,15 @@ static DWORD WINAPI autosave_thread(void *arg) {
             snprintf(path, sizeof path, "%s/state-%u.mcd", live_path, drop);
             remove(path);
         }
+    }
+}
+
+static DWORD WINAPI autosave_thread(void *arg) {
+    AutoJob *j = (AutoJob *)arg;
+    if (j->n) write_copy(j);
+    if (j->file) {
+        if (write_whole(j->file, j->state, j->state_len)) fprintf(stderr, "r3: warning: cannot write %s (the last autosave stays)\n", j->file);
+        else mods_record(j->file);
     }
     free(j);
     InterlockedExchange(&auto_busy, 0);
@@ -755,7 +806,15 @@ static void autosave(u32 frame) {
     AutoJob *j;
     HANDLE h;
     Uint64 t_wait, t_take, t_card, t0;
-    if (!autosave_frames || frame < autosave_next) return;
+    int copy = autosave_frames && frame >= autosave_next, file = 0;
+    if (auto_file) { /* only play counts: waiting on the title screen must not replace the last session's autosave */
+        int playing = player_present();
+        if (!playing) auto_file_next += frame - auto_file_seen;
+        auto_file_seen = frame;
+        file = playing && frame >= auto_file_next;
+    }
+    if (!copy && !file) return;
+    if (!copy && auto_busy) return; /* only the rolling copies must keep their frame: the player's game never waits */
     t0 = perf_f ? perf_us() : 0;
     if (auto_busy) { /* the last one is still being written (flushed to disk, S5 P4): wait a little, so the autosave
                         keeps its frame (the guest runs on frames, not time; the HANG watchdog stands down meanwhile) */
@@ -777,8 +836,10 @@ static void autosave(u32 frame) {
     j->state = auto_state;
     t_take = perf_lap(&t0);
     if (r) {
-        auto_refused++;
-        auto_refused_us += t_take;
+        if (copy) {
+            auto_refused++;
+            auto_refused_us += t_take;
+        }
         /* each new reason once: an unlisted return site here is one to add to native/resume_sites.csv */
         static char last[300];
         if (strcmp(r, last)) fprintf(stderr, "r3: autosave waits at frame %u: %s\n", (unsigned)frame, r);
@@ -786,27 +847,34 @@ static void autosave(u32 frame) {
         free(j);
         return;
     }
+    if (file) {
+        auto_file_next = frame + auto_file_frames;
+        j->file = auto_file;
+        fprintf(stderr, "r3: auto state %s frame=%u\n", auto_file, (unsigned)frame);
+    }
     /* The card as the game sees it now: card.c's image, which it writes through to card1_path on every write (aborting
      * if it cannot), so it equals the file without a disk read here. --card1 always attaches (r3 exits if it cannot),
      * so a path means an attached card; with no file yet that is the blank, all zero image. No --card1: no card copy. */
-    if (card1_path) {
+    if (copy && card1_path) {
         if (card_images_size() > sizeof auto_cards) rt_abort("r3: autosave card buffer is smaller than both card images");
         card_images_take(auto_cards);
         j->card = auto_cards;
         j->card_len = 131072;
     }
     t_card = perf_lap(&t0);
-    autosave_next = frame + autosave_frames;
-    j->n = ++copies;
-    j->frame = frame;
+    if (copy) {
+        autosave_next = frame + autosave_frames;
+        j->n = ++copies;
+        j->frame = frame;
+        fprintf(stderr, "r3: autosave state-%u frame=%u\n", j->n, (unsigned)frame); /* before the thread owns j */
+        if (perf_f)
+            fprintf(stderr, "r3: perf autosave state-%u frame=%u wait_us=%llu take_us=%llu card_us=%llu refused=%u refused_us=%llu\n",
+                    j->n, (unsigned)frame, (unsigned long long)t_wait, (unsigned long long)t_take,
+                    (unsigned long long)t_card, auto_refused, (unsigned long long)auto_refused_us);
+        auto_refused = 0;
+        auto_refused_us = 0;
+    }
     InterlockedExchange(&auto_busy, 1);
-    fprintf(stderr, "r3: autosave state-%u frame=%u\n", j->n, (unsigned)frame); /* before the thread owns j */
-    if (perf_f)
-        fprintf(stderr, "r3: perf autosave state-%u frame=%u wait_us=%llu take_us=%llu card_us=%llu refused=%u refused_us=%llu\n",
-                j->n, (unsigned)frame, (unsigned long long)t_wait, (unsigned long long)t_take,
-                (unsigned long long)t_card, auto_refused, (unsigned long long)auto_refused_us);
-    auto_refused = 0;
-    auto_refused_us = 0;
     if (!(h = CreateThread(NULL, 0, autosave_thread, j, 0, NULL))) autosave_thread(j); /* no thread: write it here */
     else CloseHandle(h);
 }
@@ -844,7 +912,7 @@ static void qmenu_poll(u32 frame) {
         }
         if (r == QMENU_LOAD) {
             static char path[1100]; /* outlives the unwind: on_load records it */
-            slot_path(slot, "state", path, sizeof path);
+            load_path(slot, path, sizeof path);
             load_now(path); /* returns only if refused */
         }
         if (!notice_open) break;
@@ -1108,7 +1176,7 @@ static void on_load(u32 frame) {
     if (loading_in_process) live_note_load(seg); /* events after this line belong to the new segment */
     loading = NULL;
     loading_in_process = 0;
-    autosave_next = frame + autosave_frames;
+    autosave_restart(frame);
     prev_frame = frame;
     deadline = SDL_GetTicksNS();
     if (perf_f) perf_last = perf_us(); /* the menu and the load are not emulation time */
@@ -1137,7 +1205,7 @@ static void on_rollback(u32 frame, const char *why, int announced, const void *s
         else snprintf(seg, sizeof seg, "load rollback frame=%u", (unsigned)frame);
         input_record_segment(seg);
         live_note_load(seg);
-        autosave_next = frame + autosave_frames;
+        autosave_restart(frame);
     }
     loading = NULL;
     loading_in_process = 0;
@@ -1163,6 +1231,7 @@ static void r4_cleanup(void) {
 }
 
 int main(int argc, char **argv) {
+    lock_check(); /* before anything else: another PC's copy does nothing */
     BootOpts o = {0};
     int gpucmd_verify = 0;
     const char *hwr_compare = 0; /* --hwr-compare */
@@ -1239,6 +1308,10 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--autosave-secs") && i + 1 < argc) {
             autosave_frames = (unsigned)strtoul(argv[++i], 0, 10) * 60u;
             if (!autosave_frames) goto usage;
+        } else if (!strcmp(argv[i], "--auto-state") && i + 1 < argc) auto_file = argv[++i];
+        else if (!strcmp(argv[i], "--auto-state-secs") && i + 1 < argc) {
+            auto_file_frames = (unsigned)strtoul(argv[++i], 0, 10) * 60u;
+            if (!auto_file_frames) goto usage;
         } else if (!strcmp(argv[i], "--autosave-keep") && i + 1 < argc) {
             autosave_keep = (unsigned)strtoul(argv[++i], 0, 10);
             if (!autosave_keep || autosave_keep > AUTOSAVE_KEEP_MAX) goto usage;
@@ -1639,7 +1712,8 @@ int main(int argc, char **argv) {
     live_path = live_dir;
     card1_path = card_path[0];
     InitializeCriticalSection(&records_lock);
-    autosave_next = autosave_frames;
+    autosave_restart(0);
+    slot_hooks.has_auto = auto_file != NULL;
     loading = o.load_state; /* on_load records it */
     o.on_disc = on_disc;    /* Maya mode and --override recipes (override.h); off: reads nothing */
     return boot_run(&o);
@@ -1656,6 +1730,7 @@ usage:
             "       [--input F] [--record F] [--bindings F] [--wav F] [--spu-log DIR] [--mute]\n"
             "       [--card1 F] [--card2 F] [--video-at N]... [--video-stop N]\n"
             "       [--load-state F] [--save-state-at N F]... [--state-dir DIR] [--autosave-secs N [--autosave-keep N] (with --live)]\n"
+            "       [--auto-state F [--auto-state-secs N]]\n"
             "       [--live DIR [--hang-secs S] [--fault-at abort|crash|hang|hanglock|hangheap|mark|markquit:N]] [--handoff-at N [--handoff-input F | --handoff-prompt]]\n"
             "       %s --print-bindings [--bindings F]\n",
             argv[0], argv[0]);

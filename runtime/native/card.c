@@ -3,8 +3,9 @@
  * InitCARD / StartCARD (game library code, replaced through hle.csv) do nothing. The BIOS memory
  * card and file calls the save menu uses (rt_bios sends them here through card_bios_call) work on a
  * 128 KB raw image per port slot, loaded by card_attach and written back whole after every change
- * (write-through). With no card_attach call there is no card: _card_info delivers TIMEOUT, open
- * returns -1, firstfile returns 0, format returns 0.
+ * (write-through: a temp file beside the card, renamed over it, so a crash leaves the old card or the
+ * new one). With no card_attach call there is no card: _card_info delivers TIMEOUT, open returns -1,
+ * firstfile returns 0, format returns 0.
  *
  * Image layout [psx-spx "Memory Card Data Format"]: 16 blocks of 8 KB, each 64 frames of 128 bytes.
  *   block 0   frame 0       "MC", 125 zero bytes, XOR of bytes 0..0x7E at 0x7F
@@ -31,6 +32,11 @@
  *
  * Semantics that are not on any page I am sure of are marked [psx-spx recall]. Arguments are in
  * c->r[4..7], the result in c->r[2]. */
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+
+#include <io.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -40,6 +46,7 @@
 #define CARD_BLOCK 8192u
 #define CARD_FRAME 128u
 #define CARD_DIR_ENTRIES 15
+#define CARD_RETRY_MS 2000u /* how long a write waits for another program (OneDrive, antivirus) to let go of the card */
 
 #define SW_CARD 0xF4000001u
 #define SPEC_IOE 0x0004u
@@ -59,6 +66,7 @@
 typedef struct CardSlot {
     u8 img[CARD_BYTES];
     char path[1024];
+    char tmp[1024 + 4]; /* path.tmp: a write goes here first */
     int attached;
     int is_new; /* "new card" status: set at attach, cleared by _new_card + _card_write(0x3f, NULL) */
 } CardSlot;
@@ -127,10 +135,35 @@ static int header_ok(const CardSlot *s) {
     return s->img[0] == 'M' && s->img[1] == 'C' && frame_xor(s->img) == s->img[CARD_FRAME - 1];
 }
 
+/* The image at path, on the disk and not only in Windows' cache. 0 = written. */
+static int write_image(const u8 *img, const char *path) {
+    FILE *f = fopen(path, "wb");
+    int bad = !f || fwrite(img, 1, CARD_BYTES, f) != CARD_BYTES || fflush(f) || _commit(_fileno(f));
+    if (f && fclose(f)) bad = 1;
+    return bad;
+}
+
 static void flush(CardSlot *s) {
-    FILE *f = fopen(s->path, "wb");
-    if (!f || fwrite(s->img, 1, CARD_BYTES, f) != CARD_BYTES || fclose(f))
-        rt_abort("card: cannot write the card image %s", s->path);
+    const char *tmp = s->tmp;
+    ULONGLONG failed_at = 0; /* the wait counts from the first failure, not from the start of a slow write */
+    int written = 0;
+    for (;;) {
+        if (!written) written = !write_image(s->img, tmp);
+        if (written && MoveFileExA(tmp, s->path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) return;
+        if (!failed_at) failed_at = GetTickCount64();
+        if (GetTickCount64() - failed_at >= CARD_RETRY_MS) break;
+        Sleep(20);
+    }
+    remove(tmp);
+    rt_abort("card: cannot write the card image %s", s->path);
+}
+
+/* 1 if flush can make its temp file: it is made and deleted again here, and the card itself is not touched. */
+static int folder_writable(const CardSlot *s) {
+    HANDLE h = CreateFileA(s->tmp, GENERIC_WRITE | DELETE, 0, NULL, CREATE_ALWAYS, FILE_FLAG_DELETE_ON_CLOSE, NULL);
+    if (h == INVALID_HANDLE_VALUE) return 0;
+    CloseHandle(h);
+    return 1;
 }
 
 int card_attach(int slot, const char *path) {
@@ -142,6 +175,7 @@ int card_attach(int slot, const char *path) {
     memset(fds, 0, sizeof fds);
     iter.active = 0;
     strcpy(s->path, path);
+    snprintf(s->tmp, sizeof s->tmp, "%s.tmp", path);
     f = fopen(path, "rb");
     if (f) {
         long n;
@@ -152,6 +186,10 @@ int card_attach(int slot, const char *path) {
         if (fread(s->img, 1, CARD_BYTES, f) != CARD_BYTES) rt_abort("card_attach: cannot read %s", path);
         fclose(f);
     } /* else: an unformatted (all zero) card, created on the first write */
+    if (!folder_writable(s)) {
+        fprintf(stderr, "card: cannot write in the folder of %s\n", path); /* now, not at the player's first save */
+        return -1;
+    }
     s->attached = 1;
     s->is_new = 1;
     rt_trace("card attach slot=%d path=%s %s", slot, path, f ? "loaded" : "blank");

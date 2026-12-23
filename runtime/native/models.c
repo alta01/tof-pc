@@ -87,6 +87,48 @@ void assist_modelchar(Cpu *c, AssistOrig orig) {
     }
 }
 
+/* 8001db6c: closes the gaps between the loaded character bundles by sliding each one up against the one above it. It
+ * never looks at what lies in a gap, because with the game's own bundle sizes only free memory does. A mod's bundle has
+ * another size, so a block allocated in between can be alive there: with Costume B the title's demo reel had the next
+ * scene's texture pack (0x800a7858) in a gap, the slide wrote over it, and its upload aborted on a garbage size (session
+ * 20261221-204127, frame 5354). Then the gaps stay open until the next call. Bundle entries: 32 pointers at 0x800a84b0,
+ * entry +0xc = the bundle's block. Heap blocks: the word at -8 is the next block's address, bits 21..24 of the word at
+ * -4 are the owner, 0 for a free block. */
+#define BUNDLES 0x800a84b0u
+#define NBUNDLES 32u
+
+/* The first live block between the bundle at `low` and the next one above it, `high`; 0 if there is none. */
+static u32 live_between(u32 low, u32 high) {
+    u32 at = low, next = mem_r32(at - 8u);
+    while (next > at && next < high) {
+        at = next;
+        if (mem_r32(at - 4u) >> 21 & 15u) return at;
+        next = mem_r32(at - 8u);
+    }
+    return 0;
+}
+
+void assist_bundleclose(Cpu *c, AssistOrig orig) {
+    static int logged;
+    u32 at[NBUNDLES], n = 0;
+    for (u32 i = 0; i < NBUNDLES; i++) {
+        u32 data = mem_r32(mem_r32(BUNDLES + 4u * i) + 0xcu), k = n;
+        if (!data) continue;
+        for (; k && at[k - 1u] > data; k--) at[k] = at[k - 1u];
+        at[k] = data;
+        n++;
+    }
+    for (u32 i = 1; i < n; i++) {
+        u32 live = live_between(at[i - 1u], at[i]);
+        if (!live) continue;
+        if (!logged++)
+            fprintf(stderr, "r3: bundles left in place at frame %u: block %#x is in use between them\n", libetc_frames(),
+                    live);
+        return;
+    }
+    orig(c);
+}
+
 /* -> where a write aimed at `target` should go on this actor: the mapped bone's same field, or `self` (the record's
  * own value word, so the write stays inside the object). The builder resolves each (bone, channel) to actor +0x178 +
  * bone * 108 + field (8002d900: rotation x/y/z +0x5c/+0x5e/+0x60, translation +0x44/+0x46/+0x48, scale

@@ -12,16 +12,19 @@
 enum { QMENU_RESUME = 0, QMENU_QUIT = 1, QMENU_LOAD = 2, QMENU_LAUNCHER = 3 };
 
 #define QMENU_SLOTS 4 /* save-state slots per character (plan 002 S4) */
+#define QMENU_AUTO QMENU_SLOTS /* the Load list's row after the slots: the harness's autosave. Never in the Save list */
 
 /* Save-state slots, supplied by the harness (r3.c). The menu only draws and asks; r3 owns the files.
  * describe: the row text for slot k (0-based) into buf (n bytes), e.g. "11-21 14:03  0:42:10", "empty" or "other
  *   build"; returns 1 if the slot holds a state this build can load, 2 if it is empty, 0 if it holds one it cannot.
  * save: save the paused moment into slot k. NULL = saved; otherwise a short reason for the status line.
- * thumb: the thumbnail file of slot k (binary PPM), or NULL. */
+ * thumb: the thumbnail file of slot k (binary PPM), or NULL.
+ * has_auto: the harness keeps an autosave: describe and thumb are then also asked for QMENU_AUTO, and a load may name it. */
 typedef struct QmenuSlots {
     int (*describe)(int slot, char *buf, size_t n);
     const char *(*save)(int slot);
     const char *(*thumb)(int slot);
+    int has_auto;
 } QmenuSlots;
 
 /* Enables the "Return to launcher" row (r3 --launcher-return FILE: the session was started from the launcher picker).
@@ -34,7 +37,7 @@ void qmenu_set_debug_tools(int on);
 int qmenu_debug_tools(void);
 
 /* Runs the menu until Resume (QMENU_RESUME), a quit (QMENU_QUIT: "Quit game", window closed, or L1+R1+L2 held 3 s;
- * the caller then goes through user_quit) or a load (QMENU_LOAD: *load_slot = the slot; the caller loads it). frame is
+ * the caller then goes through user_quit) or a load (QMENU_LOAD: *load_slot = the slot or QMENU_AUTO; the caller loads it). frame is
  * the guest video frame (log lines only). live != 0 enables the "Mark this moment" row (--live). slots == NULL leaves
  * the Save/Load rows disabled. The guest is not stepped while this runs; it reads the pad through input_sdl_state,
  * never input_provider, so nothing it sees is recorded. On Resume and on a load it waits for the buttons to be
@@ -47,7 +50,7 @@ void qmenu_notice(const char *msg);
 
 /* TEST ONLY: TOF_QMENU_AUTO=<frame>:<ms>. qmenu_auto_due is 1 once, the first time the guest video frame reaches <frame>
  * (r3 then opens the menu). Any menu, however opened, closes itself after <ms> ms of wall-clock time.
- * TOF_QMENU_AUTO_ACTION=mark|quit|save:K|load:K picks that row instead of Resume (K = slot 1..4; save then resumes;
+ * TOF_QMENU_AUTO_ACTION=mark|quit|save:K|load:K|load:auto picks that row instead of Resume (K = slot 1..4; save then resumes;
  * neither asks for the second press), music:<n> plays the track with that n; TOF_QMENU_AUTO_HOLD_MS=N makes Cross read as held for N ms after it
  * (release-wait test). */
 int qmenu_auto_due(unsigned frame);

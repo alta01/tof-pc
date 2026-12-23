@@ -186,6 +186,8 @@ void sound_ss(SsIo *io) {
     ss_refuse(io, t2.running && t2.irq && t2.next < rt_cycles, "timer 2 next tick %llu is before the clock %llu",
               (unsigned long long)t2.next, (unsigned long long)rt_cycles);
     SS(io, pending);
+    /* sound_deliver_pending runs a guest callback for each: more than one frame can add would freeze the game */
+    ss_refuse(io, pending > CYCLES_PER_FRAME, "%u timer 2 ticks pending is above %u", pending, CYCLES_PER_FRAME);
     SS(io, samples_done);
     /* render_to brings samples_done to rt_cycles / SPU_CYCLES_PER_SAMPLE before every change of rt_cycles: any other
      * value would render (or skip) that many samples at once */

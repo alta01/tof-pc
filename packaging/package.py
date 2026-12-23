@@ -69,7 +69,7 @@ def objects(app, work):
     sys.path.insert(0, str(app / "engine")); import install as S; S.ZIG = app / "toolchain/zig.exe"; rt = app / "runtime"; (rt / "obj").mkdir()
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(work / "cache"), ZIG_LOCAL_CACHE_DIR=str(work / "cache")); inc = ["-I" + str(rt / d) for d in ("native", "gen", "sdl/include")]
     def one(c): S.zig(["cc", *S.FLAGS, *inc, "-c", str(c), "-o", str(rt / "obj" / (c.stem + ".o"))], env)
-    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(one, [c for c in sorted((rt / "native").glob("*.c")) if c.stem != "gameui"]))  # gameui needs art from the player's disc
+    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(one, [c for c in sorted((rt / "native").glob("*.c")) if c.stem not in ("gameui", "lock")]))  # gameui needs art from the player's disc, lock the player's PC
 
 
 def neutral(files, roots):
