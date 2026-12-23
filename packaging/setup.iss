@@ -30,6 +30,13 @@ Source: "{#App}\*"; DestDir: "{tmp}\tof"; Flags: recursesubdirs createallsubdirs
 Filename: "{tmp}\tof\python\pythonw.exe"; Parameters: "-E -s ""{tmp}\tof\engine\window.py"""; BeforeInstall: HideWizard
 
 [Code]
+{ With no other pages Inno Setup still stops at "Ready to Install". Press its button once the window runs (CN_COMMAND, a click for Inno's own buttons). }
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpReady then
+    PostMessage(WizardForm.NextButton.Handle, $BD11, 0, 0);
+end;
+
 procedure HideWizard;
 begin
   WizardForm.Hide;
