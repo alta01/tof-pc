@@ -505,7 +505,7 @@ static int poly_record(const GcCmd *c, const RVert *w, const s32 (*sv)[2], const
         }
     }
     if (!sv && hud_box(c, &box)) {
-        clip_box(&c->st, &box);
+        if (!clip_box(&c->st, &box)) return 0; /* squeezed off the screen */
         hud_mark(p, c);
     }
     p->box[0] = box.x0; p->box[1] = box.y0; p->box[2] = box.x1; p->box[3] = box.y1;
