@@ -15,6 +15,19 @@ def windows():
     U.EnumWindows(PROC(see), 0); return found
 
 
+def screen():
+    """Every visible window, its texts, and what has been unpacked: for a failure report."""
+    lines = []
+    def text(h):
+        c, t = ctypes.create_unicode_buffer(64), ctypes.create_unicode_buffer(256); U.GetClassNameW(h, c, 64); U.GetWindowTextW(h, t, 256); return "%s: %s" % (c.value, t.value) if t.value else ""
+    def child(h, _): lines.append("    " + text(h)) if U.IsWindowVisible(h) and text(h) else None; return True
+    def top(h, _):
+        if U.IsWindowVisible(h) and text(h): lines.append(text(h)); U.EnumChildWindows(h, PROC(child), 0)
+        return True
+    U.EnumWindows(PROC(top), 0)
+    return "\n".join(lines + ["%s: %d files" % (p, sum(1 for _ in p.rglob("*"))) for p in left()])
+
+
 def left(): return {p for p in Path(tempfile.gettempdir()).glob("is-*.tmp")}
 
 
@@ -23,7 +36,7 @@ p = subprocess.Popen([str(Path(sys.argv[1]).resolve())])
 try:
     while not windows():
         assert p.poll() is None, "the .exe ended early with %s" % p.returncode
-        assert time.time() - t0 < 180, "no setup window after 3 minutes"
+        assert time.time() - t0 < 180, "no setup window after 3 minutes. On screen:\n" + screen()
         time.sleep(0.5)
     print("the setup window opened after %.0f s" % (time.time() - t0)); time.sleep(2)
     for h in windows(): U.PostMessageW(h, 0x10, 0, 0)
