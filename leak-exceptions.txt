@@ -1,0 +1,33 @@
+# layer  path-pattern  hash  reason. Each run or table was looked at on 2026-12-22; the hash is of that one run or table.
+table *spu_oracle.py f5b100d364b8 the console sound chip's Gaussian table (hardware, published)
+table *spu_core.c f5b100d364b8 the same table
+table *cpu.c 748dc7684ca2 the console's division table (hardware, published)
+table *ssfile_crc.h 305da25e4aa8 CRC-32 tables
+table *crt_lottes_dxil.h 8f6e58f02e5c our own compiled shader
+table *hwr_draw_ps_dxil.h b3cd2832f6b2 our own compiled shader
+table *hwr_draw_vs_dxil.h 356548d4eab6 our own compiled shader
+table *hwr_out_ps_dxil.h efaf019eab6c our own compiled shader
+table *hwr_out_vs_dxil.h 03e4c8283e08 our own compiled shader
+table *maya_patch.h b1387ec00ca6 our own script bytes; the game's were taken out by tools/maya/split.py
+table *maya_patch.h eb261bdc2724 offsets
+table *maya_patch.h 8fc21c8427af our own script bytes
+table *dr_mp3.h da0acfd56ee0 MP3 standard tables
+table *dr_mp3.h de22d9453012 MP3 standard tables
+table *dr_mp3.h 43b69ab1aef7 MP3 standard tables
+disc *spu_oracle.py d711f2789c9f small counting values in the Gaussian table
+disc *spu_core.* d711f2789c9f the same
+disc *hle.csv fca8c54d71cc a Sony library function name, needed to say which one is replaced
+disc *gpu.* fca8c54d71cc the same name
+disc *gpu.c 0df761e7419e the same name and a bracket
+disc *rtx.h 0df761e7419e the same name and a bracket
+disc *dr_mp3.h e1ff9d57975e the end of a word in capitals and spaces
+disc *costume.o 9eff5c79be6d bone numbers counting up
+disc python/DLLs/tcl86t.dll c3a9ece5ca99 a digit table
+disc python/python312.dll 39bf30f3072d the usual copyright phrase
+disc toolchain/zig.exe e8f230f10a33 a hex digit table
+disc toolchain/zig.exe 3b2966fada33 a hex digit table
+disc toolchain/zig.exe 2de870229edd a hex digit table
+disc toolchain/zig.exe 1de82ddb9e0f a hex digit table
+disc toolchain/zig.exe 624b0661d4a0 a hex digit table
+disc toolchain/zig.exe 955f48123162 a hex digit table
+disc LICENSES/python.txt 5dc374764422 the usual copyright phrase

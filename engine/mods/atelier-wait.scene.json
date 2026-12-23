@@ -1,0 +1,22 @@
+{
+ "format": "tof-scene 0",
+ "kind": "authored",
+ "map": "0x6c",
+ "title": "M-001: the Atelier 'just wait' Purrel",
+ "actors": {
+  "wait_purrel": {"like": "E13", "place": [300, 290, -5000], "palette": {"hue": 220}}
+ },
+ "on_talk": {
+  "wait_purrel": [
+   {"op": "say", "text": "\"Are you sure you want to wait|and miss out on all the prizes?\""},
+   {"op": "choice", "var": "S[9]", "options": [
+    {"text": "No", "steps": []},
+    {"text": "Yes", "steps": [
+     {"op": "set", "var": "G[28]", "value": 28},
+     {"op": "fade", "dir": "out", "time": 16},
+     {"op": "reload"}
+    ]}
+   ]}
+  ]
+ }
+}

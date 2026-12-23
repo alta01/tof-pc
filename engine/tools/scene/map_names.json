@@ -1,0 +1,1850 @@
+{
+ "format": "tof-map-names 1",
+ "note": "Hand labels: proper place names and short descriptions, no dialogue or other game text. Display name is 'Area (place)'. Generate docs/MAPS.md with py -3.14 -m tools.scene.mapnames build. warp: true puts the map in r3s quick-menu Warp to map list (native/maps_list.h, generated too).",
+ "areas": [
+  "Ship",
+  "East Heaven Castle",
+  "Carona",
+  "Carona Forest",
+  "Grasslands",
+  "Underground Ruins",
+  "Lakeside",
+  "Mel's Atelier",
+  "Ghost Temple",
+  "Gamul Forest",
+  "Raging Mountain",
+  "Lake Ruins",
+  "Maya's Tower",
+  "Valen's Fortress",
+  "Cursed Crossways",
+  "Cutscene",
+  "Menu",
+  "Test",
+  "Debug",
+  "Stub"
+ ],
+ "maps": {
+  "0x000": {
+   "area": "Menu",
+   "place": "boot",
+   "status": "proposed"
+  },
+  "0x001": {
+   "area": "Carona",
+   "place": "town square 1",
+   "status": "confirmed"
+  },
+  "0x002": {
+   "area": "Carona",
+   "place": "town square 2, scenario test",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x003": {
+   "area": "Carona",
+   "place": "town square 3",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x004": {
+   "area": "Carona",
+   "place": "town square 4",
+   "status": "confirmed"
+  },
+  "0x005": {
+   "area": "Carona",
+   "place": "town square 5",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x006": {
+   "area": "Carona",
+   "place": "town square 6",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x007": {
+   "area": "Carona",
+   "place": "town square 7",
+   "status": "confirmed"
+  },
+  "0x008": {
+   "area": "Carona",
+   "place": "back alley",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x009": {
+   "area": "Carona",
+   "place": "docks",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x00a": {
+   "area": "Carona",
+   "place": "church",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x00c": {
+   "area": "Carona",
+   "place": "Hobbs' house",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x00d": {
+   "area": "Carona",
+   "place": "inn",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x00e": {
+   "area": "Carona",
+   "place": "inn room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x00f": {
+   "area": "Carona",
+   "place": "hotel",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x010": {
+   "area": "Carona",
+   "place": "hotel room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x011": {
+   "area": "Carona",
+   "place": "item shop",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x012": {
+   "area": "Carona",
+   "place": "Hobbs' house 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x013": {
+   "area": "Carona",
+   "place": "tavern",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x014": {
+   "area": "Carona",
+   "place": "tavern back room",
+   "status": "proposed"
+  },
+  "0x015": {
+   "area": "Carona",
+   "place": "tavern, Blood and Smokey",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x016": {
+   "area": "Carona",
+   "place": "Klaus' house",
+   "status": "proposed"
+  },
+  "0x017": {
+   "area": "Carona",
+   "place": "Klaus' house 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x018": {
+   "area": "Carona",
+   "place": "Klaus' house 3",
+   "status": "proposed"
+  },
+  "0x019": {
+   "area": "Carona",
+   "place": "Klaus' house 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x01a": {
+   "area": "Carona",
+   "place": "Klaus' house 5",
+   "status": "proposed"
+  },
+  "0x01b": {
+   "area": "Carona",
+   "place": "Klaus' house, basement",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x01c": {
+   "area": "Carona",
+   "place": "Klaus' house, Prima Doll",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x01d": {
+   "area": "Carona",
+   "place": "Klaus' house 6",
+   "status": "proposed"
+  },
+  "0x01e": {
+   "area": "Carona",
+   "place": "Klaus' house, Klaus",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x01f": {
+   "area": "Carona",
+   "place": "Klaus' house 7",
+   "status": "proposed"
+  },
+  "0x020": {
+   "area": "Menu",
+   "place": "logo stub 3",
+   "status": "proposed"
+  },
+  "0x022": {
+   "area": "Carona",
+   "place": "hotel upstairs",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x023": {
+   "area": "Carona",
+   "place": "town gate",
+   "status": "proposed"
+  },
+  "0x024": {
+   "area": "Grasslands",
+   "place": "Rod's new weapon",
+   "status": "proposed"
+  },
+  "0x025": {
+   "area": "Grasslands",
+   "place": "Rod's new weapon 2",
+   "status": "proposed"
+  },
+  "0x026": {
+   "area": "Grasslands",
+   "place": "fighting field",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x027": {
+   "area": "Grasslands",
+   "place": "Rue",
+   "status": "proposed"
+  },
+  "0x028": {
+   "area": "Grasslands",
+   "place": "stub",
+   "status": "proposed"
+  },
+  "0x02b": {
+   "area": "Grasslands",
+   "place": "road to town",
+   "status": "proposed"
+  },
+  "0x02c": {
+   "area": "Grasslands",
+   "place": "stub 2",
+   "status": "proposed"
+  },
+  "0x02d": {
+   "area": "Grasslands",
+   "place": "road to town 2",
+   "status": "proposed"
+  },
+  "0x02e": {
+   "area": "Cutscene",
+   "place": "Rod",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x02f": {
+   "area": "Menu",
+   "place": "logo stub 2",
+   "status": "proposed"
+  },
+  "0x030": {
+   "area": "Menu",
+   "place": "logo stub",
+   "status": "proposed"
+  },
+  "0x032": {
+   "area": "Carona Forest",
+   "place": "entrance",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x033": {
+   "area": "Carona Forest",
+   "place": "stumps",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x034": {
+   "area": "Carona Forest",
+   "place": "river path",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x035": {
+   "area": "Carona Forest",
+   "place": "Blood and Smokey",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x036": {
+   "area": "Carona Forest",
+   "place": "Blood and Smokey 2",
+   "status": "proposed"
+  },
+  "0x037": {
+   "area": "Cutscene",
+   "place": "Blood",
+   "status": "proposed"
+  },
+  "0x038": {
+   "area": "Carona Forest",
+   "place": "shallow water",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x039": {
+   "area": "Carona Forest",
+   "place": "peak",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x03a": {
+   "area": "Carona Forest",
+   "place": "peak, Elena",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x03b": {
+   "area": "Cutscene",
+   "place": "Trap Master",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x03c": {
+   "area": "Carona Forest",
+   "place": "descent",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x03d": {
+   "area": "Carona Forest",
+   "place": "gargoyle statue",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x03f": {
+   "area": "Carona Forest",
+   "place": "green cave",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x040": {
+   "area": "Carona Forest",
+   "place": "stump jumps",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x041": {
+   "area": "Carona Forest",
+   "place": "cave pool",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x042": {
+   "area": "Carona Forest",
+   "place": "gargoyle stairs, tower",
+   "status": "proposed"
+  },
+  "0x043": {
+   "area": "Carona Forest",
+   "place": "tower roof",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x044": {
+   "area": "Mel's Atelier",
+   "place": "library",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x045": {
+   "area": "Carona Forest",
+   "place": "clearing fight",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x046": {
+   "area": "Carona Forest",
+   "place": "Nightmare",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x047": {
+   "area": "Carona Forest",
+   "place": "stone blocks fight",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x048": {
+   "area": "Carona Forest",
+   "place": "stone blocks fight 2",
+   "status": "proposed"
+  },
+  "0x049": {
+   "area": "Carona Forest",
+   "place": "stone blocks fight 3",
+   "status": "proposed"
+  },
+  "0x04a": {
+   "area": "Carona Forest",
+   "place": "Mint",
+   "status": "proposed"
+  },
+  "0x04b": {
+   "area": "Carona Forest",
+   "place": "tower gate",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x04c": {
+   "area": "Carona Forest",
+   "place": "tower hall",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x04f": {
+   "area": "Carona Forest",
+   "place": "ruins entrance",
+   "status": "proposed"
+  },
+  "0x050": {
+   "area": "Underground Ruins",
+   "place": "first hall",
+   "status": "proposed"
+  },
+  "0x051": {
+   "area": "Underground Ruins",
+   "place": "hall 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x052": {
+   "area": "Underground Ruins",
+   "place": "hall 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x053": {
+   "area": "Underground Ruins",
+   "place": "crossing",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x054": {
+   "area": "Underground Ruins",
+   "place": "hall 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x055": {
+   "area": "Underground Ruins",
+   "place": "stub",
+   "status": "proposed"
+  },
+  "0x056": {
+   "area": "Underground Ruins",
+   "place": "whirlpool",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x057": {
+   "area": "Underground Ruins",
+   "place": "pillars",
+   "status": "proposed"
+  },
+  "0x058": {
+   "area": "Underground Ruins",
+   "place": "pillars 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x059": {
+   "area": "Underground Ruins",
+   "place": "lift room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x05a": {
+   "area": "Underground Ruins",
+   "place": "seal chamber",
+   "status": "proposed"
+  },
+  "0x05b": {
+   "area": "Underground Ruins",
+   "place": "stub 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x05c": {
+   "area": "Underground Ruins",
+   "place": "relic clues",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x05d": {
+   "area": "Underground Ruins",
+   "place": "striped room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x05e": {
+   "area": "Underground Ruins",
+   "place": "striped room 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x05f": {
+   "area": "Underground Ruins",
+   "place": "relic machine",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x060": {
+   "area": "Lake Ruins",
+   "place": "pool",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x061": {
+   "area": "Lake Ruins",
+   "place": "guardian",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x063": {
+   "area": "Lake Ruins",
+   "place": "whirlpool",
+   "status": "proposed"
+  },
+  "0x065": {
+   "area": "Carona Forest",
+   "place": "stone circle",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x069": {
+   "area": "Mel's Atelier",
+   "place": "forest gate",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x06a": {
+   "area": "Mel's Atelier",
+   "place": "forest gate 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x06b": {
+   "area": "Mel's Atelier",
+   "place": "stub",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x06c": {
+   "area": "Mel's Atelier",
+   "place": "main hall",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x06d": {
+   "area": "Mel's Atelier",
+   "place": "main hall 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x06e": {
+   "area": "Mel's Atelier",
+   "place": "star room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x06f": {
+   "area": "Mel's Atelier",
+   "place": "star room 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x070": {
+   "area": "Mel's Atelier",
+   "place": "star room 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x071": {
+   "area": "Mel's Atelier",
+   "place": "star room 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x072": {
+   "area": "Mel's Atelier",
+   "place": "game 1",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x073": {
+   "area": "Mel's Atelier",
+   "place": "game 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x074": {
+   "area": "Mel's Atelier",
+   "place": "game 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x076": {
+   "area": "Mel's Atelier",
+   "place": "game 1, score",
+   "status": "proposed"
+  },
+  "0x077": {
+   "area": "Mel's Atelier",
+   "place": "game 2, score",
+   "status": "proposed"
+  },
+  "0x078": {
+   "area": "Mel's Atelier",
+   "place": "game 3, score",
+   "status": "proposed"
+  },
+  "0x079": {
+   "area": "Mel's Atelier",
+   "place": "night sky",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x07a": {
+   "area": "Mel's Atelier",
+   "place": "pink sky",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x07d": {
+   "area": "Mel's Atelier",
+   "place": "main hall 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x081": {
+   "area": "Lakeside",
+   "place": "Rod's boat",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x082": {
+   "area": "Lakeside",
+   "place": "Rod's boat 2",
+   "status": "proposed"
+  },
+  "0x083": {
+   "area": "Menu",
+   "place": "logo stub 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x084": {
+   "area": "Gamul Forest",
+   "place": "bridges",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x085": {
+   "area": "Gamul Forest",
+   "place": "bridges 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x086": {
+   "area": "Gamul Forest",
+   "place": "bridges 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x087": {
+   "area": "Gamul Forest",
+   "place": "bridges, fight",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x088": {
+   "area": "Gamul Forest",
+   "place": "stub",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x089": {
+   "area": "Carona Forest",
+   "place": "tower, Hexagon",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x08a": {
+   "area": "Gamul Forest",
+   "place": "guardian",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x08b": {
+   "area": "Gamul Forest",
+   "place": "bridges, Mint",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x08c": {
+   "area": "Ghost Temple",
+   "place": "outside",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x08d": {
+   "area": "Ghost Temple",
+   "place": "entrance",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x08e": {
+   "area": "Ghost Temple",
+   "place": "room 1",
+   "status": "proposed"
+  },
+  "0x08f": {
+   "area": "Ghost Temple",
+   "place": "room 2",
+   "status": "proposed"
+  },
+  "0x090": {
+   "area": "Ghost Temple",
+   "place": "room 3",
+   "status": "proposed"
+  },
+  "0x091": {
+   "area": "Ghost Temple",
+   "place": "room 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x092": {
+   "area": "Ghost Temple",
+   "place": "room 5",
+   "status": "proposed"
+  },
+  "0x093": {
+   "area": "Ghost Temple",
+   "place": "room 6",
+   "status": "proposed"
+  },
+  "0x094": {
+   "area": "Ghost Temple",
+   "place": "room 7",
+   "status": "proposed"
+  },
+  "0x095": {
+   "area": "Ghost Temple",
+   "place": "room 8",
+   "status": "proposed"
+  },
+  "0x096": {
+   "area": "Ghost Temple",
+   "place": "room 9",
+   "status": "proposed"
+  },
+  "0x097": {
+   "area": "Ghost Temple",
+   "place": "room 10",
+   "status": "proposed"
+  },
+  "0x098": {
+   "area": "Ghost Temple",
+   "place": "room 11",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x099": {
+   "area": "Ghost Temple",
+   "place": "room 12",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x09a": {
+   "area": "Ghost Temple",
+   "place": "room 13",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x09b": {
+   "area": "Ghost Temple",
+   "place": "room 14",
+   "status": "proposed"
+  },
+  "0x09c": {
+   "area": "Ghost Temple",
+   "place": "room 15",
+   "status": "proposed"
+  },
+  "0x09d": {
+   "area": "Ghost Temple",
+   "place": "room 16",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x09e": {
+   "area": "Ghost Temple",
+   "place": "room 17",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x09f": {
+   "area": "Ghost Temple",
+   "place": "room 18",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a0": {
+   "area": "Ghost Temple",
+   "place": "room 19",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a1": {
+   "area": "Ghost Temple",
+   "place": "room 20",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a2": {
+   "area": "Ghost Temple",
+   "place": "room 21",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a3": {
+   "area": "Ghost Temple",
+   "place": "room 22",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a4": {
+   "area": "Ghost Temple",
+   "place": "room 23",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a5": {
+   "area": "Ghost Temple",
+   "place": "exit, Rue",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0a7": {
+   "area": "Raging Mountain",
+   "place": "foot",
+   "status": "proposed"
+  },
+  "0x0a8": {
+   "area": "Raging Mountain",
+   "place": "Rue",
+   "status": "proposed"
+  },
+  "0x0a9": {
+   "area": "Raging Mountain",
+   "place": "tunnel",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0aa": {
+   "area": "Raging Mountain",
+   "place": "lava",
+   "status": "proposed"
+  },
+  "0x0ab": {
+   "area": "Raging Mountain",
+   "place": "crossing",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ac": {
+   "area": "Raging Mountain",
+   "place": "dark",
+   "status": "proposed"
+  },
+  "0x0ad": {
+   "area": "Raging Mountain",
+   "place": "ledge",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ae": {
+   "area": "Raging Mountain",
+   "place": "summit, Wylaf",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0af": {
+   "area": "Raging Mountain",
+   "place": "lava 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0b0": {
+   "area": "Raging Mountain",
+   "place": "upper crossing",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0b3": {
+   "area": "Raging Mountain",
+   "place": "stub",
+   "status": "proposed"
+  },
+  "0x0b4": {
+   "area": "Raging Mountain",
+   "place": "boss",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0b5": {
+   "area": "Raging Mountain",
+   "place": "Wylaf",
+   "status": "proposed"
+  },
+  "0x0b6": {
+   "area": "Raging Mountain",
+   "place": "Mint",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0b8": {
+   "area": "Lakeside",
+   "place": "boat ride",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0b9": {
+   "area": "Lakeside",
+   "place": "boat ride 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ba": {
+   "area": "Lakeside",
+   "place": "boat landing",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0bb": {
+   "area": "Lakeside",
+   "place": "boat ride, Mint",
+   "status": "proposed"
+  },
+  "0x0bc": {
+   "area": "Lakeside",
+   "place": "boat landing, Maya",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0bd": {
+   "area": "Lakeside",
+   "place": "boat stub",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0be": {
+   "area": "Lake Ruins",
+   "place": "seal",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0c3": {
+   "area": "Carona Forest",
+   "place": "path",
+   "status": "proposed"
+  },
+  "0x0c4": {
+   "area": "Carona Forest",
+   "place": "path to the tower gate",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0c5": {
+   "area": "Carona Forest",
+   "place": "path 2",
+   "status": "proposed"
+  },
+  "0x0c6": {
+   "area": "Carona Forest",
+   "place": "path 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0c7": {
+   "area": "Carona Forest",
+   "place": "path 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0cd": {
+   "area": "Maya's Tower",
+   "place": "entrance",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ce": {
+   "area": "Maya's Tower",
+   "place": "pumpkin room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0cf": {
+   "area": "Maya's Tower",
+   "place": "stub",
+   "status": "proposed"
+  },
+  "0x0d0": {
+   "area": "Maya's Tower",
+   "place": "hall, Mint",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d1": {
+   "area": "Maya's Tower",
+   "place": "bird room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d2": {
+   "area": "Maya's Tower",
+   "place": "round stage",
+   "status": "proposed"
+  },
+  "0x0d3": {
+   "area": "Maya's Tower",
+   "place": "balcony",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d4": {
+   "area": "Maya's Tower",
+   "place": "stub 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d5": {
+   "area": "Maya's Tower",
+   "place": "corridor",
+   "status": "proposed"
+  },
+  "0x0d6": {
+   "area": "Maya's Tower",
+   "place": "rooftop, Maya",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d7": {
+   "area": "Maya's Tower",
+   "place": "stub 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d8": {
+   "area": "Maya's Tower",
+   "place": "throne room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0d9": {
+   "area": "Maya's Tower",
+   "place": "stub 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0da": {
+   "area": "Maya's Tower",
+   "place": "dome",
+   "status": "proposed"
+  },
+  "0x0db": {
+   "area": "Maya's Tower",
+   "place": "bird corridor",
+   "status": "proposed"
+  },
+  "0x0dc": {
+   "area": "Maya's Tower",
+   "place": "horn room",
+   "status": "proposed"
+  },
+  "0x0dd": {
+   "area": "Maya's Tower",
+   "place": "tile floor",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0de": {
+   "area": "Maya's Tower",
+   "place": "curtain hall",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0df": {
+   "area": "Maya's Tower",
+   "place": "curtain hall, fight",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0e0": {
+   "area": "Maya's Tower",
+   "place": "Maya's room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0e1": {
+   "area": "Valen's Fortress",
+   "place": "white hall",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0e3": {
+   "area": "Valen's Fortress",
+   "place": "white hall 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0e4": {
+   "area": "Valen's Fortress",
+   "place": "white hall stub",
+   "status": "proposed"
+  },
+  "0x0e5": {
+   "area": "Valen's Fortress",
+   "place": "white corridor",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0e8": {
+   "area": "Valen's Fortress",
+   "place": "golden face",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0eb": {
+   "area": "Valen's Fortress",
+   "place": "approach, Mint",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ec": {
+   "area": "Valen's Fortress",
+   "place": "dragon",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ed": {
+   "area": "Valen's Fortress",
+   "place": "Arena I",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x0ee": {
+   "area": "Valen's Fortress",
+   "place": "Arena II",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x0ef": {
+   "area": "Valen's Fortress",
+   "place": "Arena III",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x0f0": {
+   "area": "Valen's Fortress",
+   "place": "Arena IV",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x0f1": {
+   "area": "Valen's Fortress",
+   "place": "arena hub",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0f2": {
+   "area": "Valen's Fortress",
+   "place": "corridor",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0f4": {
+   "area": "Valen's Fortress",
+   "place": "Inner Sanctum",
+   "status": "proposed"
+  },
+  "0x0f5": {
+   "area": "Valen's Fortress",
+   "place": "Doll Master",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0f9": {
+   "area": "Cursed Crossways",
+   "place": "centre",
+   "status": "confirmed"
+  },
+  "0x0fb": {
+   "area": "Cursed Crossways",
+   "place": "Nightmare room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0fc": {
+   "area": "Cursed Crossways",
+   "place": "stone blocks room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0fd": {
+   "area": "Cursed Crossways",
+   "place": "water room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0fe": {
+   "area": "Cursed Crossways",
+   "place": "haunted room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x0ff": {
+   "area": "Cursed Crossways",
+   "place": "arena room",
+   "status": "proposed"
+  },
+  "0x100": {
+   "area": "Cursed Crossways",
+   "place": "arena room 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x101": {
+   "area": "Cursed Crossways",
+   "place": "arena room 3",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x102": {
+   "area": "Cursed Crossways",
+   "place": "arena room 4",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x103": {
+   "area": "Valen's Fortress",
+   "place": "stub",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x104": {
+   "area": "Valen's Fortress",
+   "place": "final seal",
+   "status": "proposed"
+  },
+  "0x105": {
+   "area": "Valen's Fortress",
+   "place": "final battle",
+   "status": "proposed"
+  },
+  "0x106": {
+   "area": "Valen's Fortress",
+   "place": "final battle 2",
+   "status": "proposed"
+  },
+  "0x109": {
+   "area": "Valen's Fortress",
+   "place": "duel, seal your fate",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x10a": {
+   "area": "Valen's Fortress",
+   "place": "duel on the railing",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x10b": {
+   "area": "Valen's Fortress",
+   "place": "duel on the railing 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x10c": {
+   "area": "Valen's Fortress",
+   "place": "final battle 3",
+   "status": "proposed"
+  },
+  "0x10d": {
+   "area": "Valen's Fortress",
+   "place": "final battle 4",
+   "status": "proposed"
+  },
+  "0x10e": {
+   "area": "Valen's Fortress",
+   "place": "final boss",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x113": {
+   "area": "Menu",
+   "place": "character select",
+   "status": "confirmed"
+  },
+  "0x114": {
+   "area": "Ship",
+   "place": "cabin, Rue",
+   "status": "confirmed"
+  },
+  "0x115": {
+   "area": "Ship",
+   "place": "deck, Rue",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x116": {
+   "area": "Cutscene",
+   "place": "Rue's journey began",
+   "status": "proposed"
+  },
+  "0x117": {
+   "area": "Cutscene",
+   "place": "Rue arrives at the docks",
+   "status": "proposed"
+  },
+  "0x118": {
+   "area": "Menu",
+   "place": "Mint start stub",
+   "status": "proposed"
+  },
+  "0x119": {
+   "area": "Cutscene",
+   "place": "Mint's opening text",
+   "status": "proposed"
+  },
+  "0x11a": {
+   "area": "Ship",
+   "place": "deck, Mint",
+   "status": "proposed"
+  },
+  "0x126": {
+   "area": "Carona",
+   "place": "hotel dream, forest stump",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x127": {
+   "area": "Carona",
+   "place": "inn, dinner",
+   "status": "proposed"
+  },
+  "0x128": {
+   "area": "Carona",
+   "place": "inn, sleeping",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x129": {
+   "area": "East Heaven Castle",
+   "place": "throne room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x12b": {
+   "area": "Cutscene",
+   "place": "Belle",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x12c": {
+   "area": "Stub",
+   "place": "unidentified 12c",
+   "status": "proposed"
+  },
+  "0x12f": {
+   "area": "Carona",
+   "place": "tavern, Duke",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x131": {
+   "area": "Cutscene",
+   "place": "Rue's memory",
+   "status": "proposed"
+  },
+  "0x132": {
+   "area": "Cutscene",
+   "place": "Rue's memory 2",
+   "status": "proposed"
+  },
+  "0x135": {
+   "area": "Maya's Tower",
+   "place": "view",
+   "status": "proposed"
+  },
+  "0x13b": {
+   "area": "Stub",
+   "place": "unidentified 13b",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x13c": {
+   "area": "East Heaven Castle",
+   "place": "balcony",
+   "status": "proposed"
+  },
+  "0x140": {
+   "area": "Carona",
+   "place": "church cellar",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x142": {
+   "area": "Lake Ruins",
+   "place": "island rising",
+   "status": "proposed"
+  },
+  "0x143": {
+   "area": "Lake Ruins",
+   "place": "island rising 2",
+   "status": "proposed"
+  },
+  "0x144": {
+   "area": "Lake Ruins",
+   "place": "island, Doll Master",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x145": {
+   "area": "Cutscene",
+   "place": "Wylaf story",
+   "status": "proposed"
+  },
+  "0x147": {
+   "area": "Valen's Fortress",
+   "place": "view",
+   "status": "proposed"
+  },
+  "0x14b": {
+   "area": "Carona",
+   "place": "back alley, Belle",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x14c": {
+   "area": "Cutscene",
+   "place": "Mint's ship",
+   "status": "proposed"
+  },
+  "0x14e": {
+   "area": "Cutscene",
+   "place": "fortress falls",
+   "status": "proposed"
+  },
+  "0x14f": {
+   "area": "Cutscene",
+   "place": "white",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x150": {
+   "area": "Valen's Fortress",
+   "place": "railing",
+   "status": "proposed"
+  },
+  "0x151": {
+   "area": "Valen's Fortress",
+   "place": "duel, Rue",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x152": {
+   "area": "Valen's Fortress",
+   "place": "gold corridor",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x153": {
+   "area": "Cutscene",
+   "place": "Mint and Rod",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x154": {
+   "area": "Cutscene",
+   "place": "ruins, Prima Doll",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x159": {
+   "area": "Cutscene",
+   "place": "white 2",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x15a": {
+   "area": "Cutscene",
+   "place": "railing",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x15b": {
+   "area": "Cutscene",
+   "place": "railing, fight",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x15c": {
+   "area": "Cutscene",
+   "place": "Belle, they're late",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x15d": {
+   "area": "Cutscene",
+   "place": "Mint, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x163": {
+   "area": "Cutscene",
+   "place": "Maya",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x164": {
+   "area": "East Heaven Castle",
+   "place": "dining room",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x165": {
+   "area": "Cutscene",
+   "place": "cabin, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x166": {
+   "area": "Cutscene",
+   "place": "fields, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x190": {
+   "area": "Carona",
+   "place": "town square, night",
+   "status": "proposed"
+  },
+  "0x191": {
+   "area": "Carona",
+   "place": "town square, night 2",
+   "status": "proposed"
+  },
+  "0x193": {
+   "area": "Stub",
+   "place": "unidentified 193",
+   "status": "proposed"
+  },
+  "0x194": {
+   "area": "Carona",
+   "place": "docks, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x195": {
+   "area": "Carona",
+   "place": "church, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x196": {
+   "area": "Cutscene",
+   "place": "church, Claire",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x198": {
+   "area": "Menu",
+   "place": "logo stub 5",
+   "status": "proposed"
+  },
+  "0x19a": {
+   "area": "Cutscene",
+   "place": "campfire, Duke",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x19b": {
+   "area": "Carona",
+   "place": "square stub, night 2",
+   "status": "proposed"
+  },
+  "0x19c": {
+   "area": "Carona",
+   "place": "Klaus' house stub, night",
+   "status": "proposed"
+  },
+  "0x19d": {
+   "area": "Carona",
+   "place": "Klaus' house, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x19e": {
+   "area": "Carona",
+   "place": "inn, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x19f": {
+   "area": "Carona",
+   "place": "inn room, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1a1": {
+   "area": "Carona",
+   "place": "hotel, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1a2": {
+   "area": "Carona",
+   "place": "hotel room, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1a3": {
+   "area": "Carona",
+   "place": "back alley, night",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1a6": {
+   "area": "Carona",
+   "place": "tavern, Duke and Mint",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1a9": {
+   "area": "Carona",
+   "place": "square stub, night 3",
+   "status": "proposed"
+  },
+  "0x1aa": {
+   "area": "Carona",
+   "place": "square stub, night 4",
+   "status": "proposed"
+  },
+  "0x1ae": {
+   "area": "Valen's Fortress",
+   "place": "checkered duel",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1b8": {
+   "area": "Carona",
+   "place": "town square, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1b9": {
+   "area": "Carona",
+   "place": "docks, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1ba": {
+   "area": "Carona",
+   "place": "church, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1bb": {
+   "area": "Carona",
+   "place": "square stub, ending",
+   "status": "proposed"
+  },
+  "0x1bc": {
+   "area": "Carona",
+   "place": "Klaus' house, ending",
+   "status": "proposed"
+  },
+  "0x1bd": {
+   "area": "Carona",
+   "place": "Klaus' room, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1be": {
+   "area": "Carona",
+   "place": "inn, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1bf": {
+   "area": "Carona",
+   "place": "inn room, ending",
+   "status": "proposed"
+  },
+  "0x1c0": {
+   "area": "Carona",
+   "place": "item shop, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1c1": {
+   "area": "Carona",
+   "place": "hotel, ending",
+   "status": "proposed"
+  },
+  "0x1c2": {
+   "area": "Carona",
+   "place": "hotel room, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1c3": {
+   "area": "Carona",
+   "place": "back alley, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1c4": {
+   "area": "Carona",
+   "place": "tavern, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1c5": {
+   "area": "Carona",
+   "place": "Hobbs' house, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1c7": {
+   "area": "Carona",
+   "place": "town gate, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1c8": {
+   "area": "Carona",
+   "place": "street, ending",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1cc": {
+   "area": "Cutscene",
+   "place": "ending",
+   "status": "proposed"
+  },
+  "0x1d6": {
+   "area": "Carona",
+   "place": "town square, copy B",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1d7": {
+   "area": "Carona",
+   "place": "docks, copy B",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1d8": {
+   "area": "Carona",
+   "place": "church, copy B",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1d9": {
+   "area": "Carona",
+   "place": "town gate, copy B",
+   "status": "proposed"
+  },
+  "0x1da": {
+   "area": "Carona",
+   "place": "Klaus' house stub, copy B",
+   "status": "proposed"
+  },
+  "0x1dc": {
+   "area": "Carona",
+   "place": "inn, copy B",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1de": {
+   "area": "Carona",
+   "place": "item shop, copy B",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x1df": {
+   "area": "Carona",
+   "place": "hotel, copy B",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x263": {
+   "area": "Menu",
+   "place": "Mint select",
+   "status": "proposed",
+   "warp": true
+  },
+  "0x264": {
+   "area": "Menu",
+   "place": "game over",
+   "status": "proposed"
+  },
+  "0x268": {
+   "area": "Test",
+   "place": "Maya floor",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x278": {
+   "area": "Debug",
+   "place": "room",
+   "status": "confirmed",
+   "warp": true
+  },
+  "0x27e": {
+   "area": "Menu",
+   "place": "title",
+   "status": "confirmed"
+  },
+  "0x27f": {
+   "area": "Menu",
+   "place": "title demo",
+   "status": "proposed"
+  }
+ }
+}

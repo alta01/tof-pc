@@ -1,0 +1,447 @@
+{
+ "format": "tof-ost 0",
+ "note": "The Dew Prism Original Soundtrack (DigiCube SSCX-10036, 1999; reissued SQEX-10074, 2006): titles only, no audio. ja is the album's Japanese title, en the album's own English title, en_alt a later fan translation, seconds the album track's length (not the in-game loop). areas: the track a map area's own song most likely is (tools/audio_tracks.py ost_matches); songs: song id -> track, for matches made by ear. high = the titles name the same place; medium = a reasoned guess. Sources are listed in docs/AUDIO.md.",
+ "tracks": [
+  {
+   "track": "1-01",
+   "ja": "デュープリズムのテーマ",
+   "en": "Dew Prism",
+   "en_alt": "Theme of DewPrism",
+   "seconds": 93
+  },
+  {
+   "track": "1-02",
+   "ja": "予兆",
+   "en": "An Omen",
+   "en_alt": "Premonition",
+   "seconds": 25
+  },
+  {
+   "track": "1-03",
+   "ja": "クレアとの絆",
+   "en": "The Bonds",
+   "en_alt": "Bonded by Claire",
+   "seconds": 125
+  },
+  {
+   "track": "1-04",
+   "ja": "旅立ちの森",
+   "en": "Pass through the Forest",
+   "en_alt": "Passing Through the Forest",
+   "seconds": 271
+  },
+  {
+   "track": "1-05",
+   "ja": "ブラッド&スモーキーのテーマ ～マヌケな悪者2兄弟～",
+   "en": "Stupid Racketeers",
+   "en_alt": "Blood & Smokey's Theme ~ The Foolish Rascal Brothers",
+   "seconds": 191
+  },
+  {
+   "track": "1-06",
+   "ja": "ブラッド&スモーキーバトル",
+   "en": "Noisy Fight",
+   "en_alt": "Blood & Rascal Battle",
+   "seconds": 108
+  },
+  {
+   "track": "1-07",
+   "ja": "元気!",
+   "en": "Sunny Smile",
+   "en_alt": "Feeling Good!",
+   "seconds": 70
+  },
+  {
+   "track": "1-08",
+   "ja": "岩山空中庭園",
+   "en": "Climb Higher",
+   "en_alt": "Rocky Mountain Sky Garden",
+   "seconds": 236
+  },
+  {
+   "track": "1-09",
+   "ja": "ベルとデューク",
+   "en": "Enter Treasure Hunters",
+   "en_alt": "Belle & Duke",
+   "seconds": 185
+  },
+  {
+   "track": "1-10",
+   "ja": "ドラゴン",
+   "en": "Majestic Dragon",
+   "en_alt": "Dragon",
+   "seconds": 42
+  },
+  {
+   "track": "1-11",
+   "ja": "湖水の遺跡",
+   "en": "Ruin of the Lake",
+   "en_alt": "Ruins in the Lake",
+   "seconds": 230
+  },
+  {
+   "track": "1-12",
+   "ja": "川の上流",
+   "en": "Dawn in Dense Woodland",
+   "en_alt": "Upper River Stream",
+   "seconds": 222
+  },
+  {
+   "track": "1-13",
+   "ja": "モードマスター",
+   "en": "Mode Master",
+   "en_alt": "Mode Master",
+   "seconds": 100
+  },
+  {
+   "track": "1-14",
+   "ja": "ファンシーメル",
+   "en": "Fancy Mell",
+   "en_alt": "Fancy Mel",
+   "seconds": 192
+  },
+  {
+   "track": "1-15",
+   "ja": "回想",
+   "en": "Recollection",
+   "en_alt": "Reminiscence",
+   "seconds": 60
+  },
+  {
+   "track": "1-16",
+   "ja": "ブックオブコスモス",
+   "en": "Microcosm",
+   "en_alt": "Book of Cosmos",
+   "seconds": 169
+  },
+  {
+   "track": "1-17",
+   "ja": "かなしみのプリマドール",
+   "en": "Giving Out",
+   "en_alt": "Sad Prima Doll",
+   "seconds": 110
+  },
+  {
+   "track": "1-18",
+   "ja": "恐怖",
+   "en": "Horror",
+   "en_alt": "Fear",
+   "seconds": 64
+  },
+  {
+   "track": "1-19",
+   "ja": "ドールマスター",
+   "en": "Doll Master",
+   "en_alt": "Doll Master",
+   "seconds": 235
+  },
+  {
+   "track": "1-20",
+   "ja": "ラスダン",
+   "en": "To the Ultimate Relic",
+   "en_alt": "Rasdan",
+   "seconds": 326
+  },
+  {
+   "track": "1-21",
+   "ja": "ラスボス2",
+   "en": "Magic Bursts",
+   "en_alt": "Final Battle 2",
+   "seconds": 358
+  },
+  {
+   "track": "1-22",
+   "ja": "脱出!",
+   "en": "Hurry Out!",
+   "en_alt": "Escape",
+   "seconds": 155
+  },
+  {
+   "track": "1-23",
+   "ja": "巡る想い ～クラウス～",
+   "en": "Thoughts Turn to the Legend",
+   "en_alt": "Circling Memories ~Klaus~",
+   "seconds": 206
+  },
+  {
+   "track": "1-24",
+   "ja": "邂逅",
+   "en": "Reunion",
+   "en_alt": "A Chance Meeting",
+   "seconds": 173
+  },
+  {
+   "track": "1-25",
+   "ja": "フィナーレ ～ルウ～",
+   "en": "Rue's Finale",
+   "en_alt": "Finale ~Rue~",
+   "seconds": 383
+  },
+  {
+   "track": "1-26",
+   "ja": "教会",
+   "en": "Pray",
+   "en_alt": "Church",
+   "seconds": 152
+  },
+  {
+   "track": "2-01",
+   "ja": "デュープリズム ～タイトル～",
+   "en": "Opening Title",
+   "en_alt": "Dew Prism ~Title~",
+   "seconds": 49
+  },
+  {
+   "track": "2-02",
+   "ja": "素敵な予感",
+   "en": "Anticipation",
+   "en_alt": "Wonderful Premonition",
+   "seconds": 24
+  },
+  {
+   "track": "2-03",
+   "ja": "ミントのテーマ",
+   "en": "Mint: A Tomboyish Princess",
+   "en_alt": "Mint's Theme",
+   "seconds": 138
+  },
+  {
+   "track": "2-04",
+   "ja": "街",
+   "en": "Serene Town",
+   "en_alt": "Village",
+   "seconds": 203
+  },
+  {
+   "track": "2-05",
+   "ja": "ベル&デューク2",
+   "en": "Planning to Get The Treasure",
+   "en_alt": "Belle & Duke 2",
+   "seconds": 111
+  },
+  {
+   "track": "2-06",
+   "ja": "東天王国の謎",
+   "en": "Toten Kingdom",
+   "en_alt": "Curse of the Eastern Sky Kingdom",
+   "seconds": 109
+  },
+  {
+   "track": "2-07",
+   "ja": "地下遺跡",
+   "en": "Underground Labyrinth",
+   "en_alt": "Underground Ruins",
+   "seconds": 286
+  },
+  {
+   "track": "2-08",
+   "ja": "ロッド ～熱いソウル～",
+   "en": "Passionate Wanderer",
+   "en_alt": "Rodo ~Impetuous Soul~",
+   "seconds": 82
+  },
+  {
+   "track": "2-09",
+   "ja": "行く手をはばむものたち",
+   "en": "Confrontators",
+   "en_alt": "Roadblock",
+   "seconds": 183
+  },
+  {
+   "track": "2-10",
+   "ja": "ミントのたくらみ",
+   "en": "Mint's Scheming",
+   "en_alt": "Mint's Scheme",
+   "seconds": 151
+  },
+  {
+   "track": "2-11",
+   "ja": "ゴーストテンプル",
+   "en": "Temple of Ghosts",
+   "en_alt": "Ghost Temple",
+   "seconds": 265
+  },
+  {
+   "track": "2-12",
+   "ja": "ミントのたくらみ2",
+   "en": "Mint Steps Stealthy",
+   "en_alt": "Mint's Scheme 2",
+   "seconds": 98
+  },
+  {
+   "track": "2-13",
+   "ja": "川の上流(slow)",
+   "en": "Rough Stream",
+   "en_alt": "Upper River Stream (Slow)",
+   "seconds": 332
+  },
+  {
+   "track": "2-14",
+   "ja": "トラップマスター",
+   "en": "Trap Master",
+   "en_alt": "Trap Master",
+   "seconds": 74
+  },
+  {
+   "track": "2-15",
+   "ja": "ファンシーな世界",
+   "en": "Mell's House",
+   "en_alt": "Fancy World",
+   "seconds": 124
+  },
+  {
+   "track": "2-16",
+   "ja": "かなしいうた",
+   "en": "Song of Sorrow",
+   "en_alt": "Song of Sorrow",
+   "seconds": 146
+  },
+  {
+   "track": "2-17",
+   "ja": "呪術",
+   "en": "Sorcery",
+   "en_alt": "Sorcery",
+   "seconds": 90
+  },
+  {
+   "track": "2-18",
+   "ja": "ちょっとドキドキ!",
+   "en": "A Little Palpitation",
+   "en_alt": "A Little Excited!",
+   "seconds": 84
+  },
+  {
+   "track": "2-19",
+   "ja": "集いし者たち",
+   "en": "On the Hill",
+   "en_alt": "Gathered Souls",
+   "seconds": 178
+  },
+  {
+   "track": "2-20",
+   "ja": "マヤのテーマ",
+   "en": "Maya: A Graceful Princess",
+   "en_alt": "Maya's Theme",
+   "seconds": 335
+  },
+  {
+   "track": "2-21",
+   "ja": "バトル",
+   "en": "Charge!",
+   "en_alt": "Battle",
+   "seconds": 128
+  },
+  {
+   "track": "2-22",
+   "ja": "最後の戦い",
+   "en": "Burn with Rage",
+   "en_alt": "Final Battle",
+   "seconds": 228
+  },
+  {
+   "track": "2-23",
+   "ja": "荘厳",
+   "en": "Solemn Place",
+   "en_alt": "Magnificence",
+   "seconds": 193
+  },
+  {
+   "track": "2-24",
+   "ja": "ファンシーな気持ち",
+   "en": "Full of Hopes",
+   "en_alt": "Fancy Feeling",
+   "seconds": 158
+  },
+  {
+   "track": "2-25",
+   "ja": "フィナーレ ～ミント～",
+   "en": "Mint's Finale",
+   "en_alt": "Finale ~Mint~",
+   "seconds": 323
+  },
+  {
+   "track": "2-26",
+   "ja": "さよならのうた",
+   "en": "A Pause",
+   "en_alt": "A Pause",
+   "seconds": 110
+  },
+  {
+   "track": "2-27",
+   "ja": "デュープリズムTVCM ～15秒CM版～",
+   "en": "For the TV Commercial (1)",
+   "en_alt": "DewPrism TV Commercial ~15 second version~",
+   "seconds": 19
+  },
+  {
+   "track": "2-28",
+   "ja": "デュープリズムTVCM ～30秒CM版～",
+   "en": "For the TV Commercial (2)",
+   "en_alt": "DewPrism TV Commercial ~30 second version~",
+   "seconds": 34
+  }
+ ],
+ "areas": {
+  "Carona": {
+   "track": "2-04",
+   "confidence": "high",
+   "why": "街 means town; Carona is the game's one town, and reviews of the album call this the town theme"
+  },
+  "Carona Forest": {
+   "track": "1-04",
+   "confidence": "medium",
+   "why": "旅立ちの森 (the forest you set out through); Carona Forest is the first forest"
+  },
+  "Underground Ruins": {
+   "track": "2-07",
+   "confidence": "high",
+   "why": "地下遺跡 is the same place name (underground ruins)"
+  },
+  "Ghost Temple": {
+   "track": "2-11",
+   "confidence": "high",
+   "why": "ゴーストテンプル is the same place name (Ghost Temple)"
+  },
+  "Lake Ruins": {
+   "track": "1-11",
+   "confidence": "high",
+   "why": "湖水の遺跡 is the same place name (ruins in the lake)"
+  },
+  "Mel's Atelier": {
+   "track": "2-15",
+   "confidence": "high",
+   "why": "the album's own English title is Mell's House"
+  },
+  "East Heaven Castle": {
+   "track": "2-06",
+   "confidence": "medium",
+   "why": "東天王国 is the East Heaven kingdom; the track may be its event music rather than the castle's"
+  },
+  "Raging Mountain": {
+   "track": "1-08",
+   "confidence": "medium",
+   "why": "岩山空中庭園 (rocky mountain sky garden); the mountain is the game's climbing area"
+  },
+  "Gamul Forest": {
+   "track": "1-12",
+   "confidence": "medium",
+   "why": "川の上流 (upper river), album English Dawn in Dense Woodland: the other forest; a guess"
+  },
+  "Maya's Tower": {
+   "track": "2-20",
+   "confidence": "medium",
+   "why": "マヤのテーマ (Maya's theme); a 1999 review calls it the final dungeon theme of Mint's story"
+  },
+  "Valen's Fortress": {
+   "track": "1-20",
+   "confidence": "medium",
+   "why": "ラスダン is short for last dungeon; a 1999 review calls it the final dungeon theme of Rue's story"
+  },
+  "Menu": {
+   "track": "2-01",
+   "confidence": "medium",
+   "why": "デュープリズム ～タイトル～ (title); the Menu area holds the title screen"
+  }
+ },
+ "songs": {}
+}
