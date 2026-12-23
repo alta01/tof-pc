@@ -18,19 +18,20 @@ AI tools are fine to use. You answer for the result.
 | `runtime/native/` | The program the translated game runs in (C) |
 | `runtime/native/shaders/` | Shader source (HLSL). `runtime/gen/` holds it compiled |
 | `recipe/` | Where the game's functions start and end. Addresses only |
+| `packaging/` | Makes the installer: pinned downloads, and the `.exe` of a release |
 
 `recipe/`, `runtime/gen/`, `runtime/stub/` and `engine/winter/` are made by tools outside this repository. Please describe a change to them in an issue instead.
 
 ## Build and try a change
 
-The compiler, Python, SDL and the upscaler are not in git. They come with the release zip:
+You need Windows and Python 3.12 or newer. In your checkout:
 
-1. Unzip a release.
-2. Copy `engine`, `recipe` and `runtime` from your checkout over the unzipped folders.
-3. If you changed anything in `runtime/native`, delete the unzipped `runtime/obj` folder. It holds ready-made parts of the old code; without it the installer compiles yours.
-4. Run `Install.cmd`, or without a window: `python\python.exe -E -s engine\setup.py "your disc.bin" --to "a folder" --yes`
+1. `python packaging/package.py C:\tof-build` makes the complete installer folder. The first time it downloads the compiler, Python, SDL and the upscaler, about 210 MB, from their makers.
+2. `C:\tof-build\app\Install.cmd` opens the setup. Without a window: `C:\tof-build\app\python\python.exe -E -s C:\tof-build\app\engine\setup.py "your disc.bin" --to "a folder" --yes`
 
-Before you open the pull request, run `python leakcheck.py text .` in your checkout. GitHub runs it too.
+Run both again after a change.
+
+Before you open the pull request, run `python leakcheck.py text .` in your checkout. GitHub runs it too, and builds a test `.exe` that you can download from the pull request's checks.
 
 ## What happens to a pull request
 
@@ -38,6 +39,6 @@ The work on this project happens in a private repository, because it also holds 
 
 1. It is reviewed here.
 2. The change is tried in the private repository, with tests that need the disc.
-3. If it works, it is merged there, and then your pull request is merged here, under your name.
+3. If it works, it is merged there, and then your pull request is merged here, under your name. That makes a new release by itself.
 
 If it does not work out, you get the reason here. This is a hobby project, so an answer can take a while.

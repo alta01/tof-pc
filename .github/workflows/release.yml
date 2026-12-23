@@ -1,0 +1,51 @@
+# Builds the setup .exe from this repository and pinned public downloads. A pull request only gets a test build;
+# a change on main also becomes a release.
+name: installer
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["*.md", ".github/ISSUE_TEMPLATE/**", ".github/*.md"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  VERSION: 0.1.${{ github.run_number }}
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python packaging/package.py ${{ runner.temp }}\out
+      - run: python -I leakcheck.py text ${{ runner.temp }}\out\app
+      - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DVersion=$env:VERSION" "/DApp=${{ runner.temp }}\out\app" "/DOut=${{ github.workspace }}\dist" packaging\setup.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThreadsOfFatePC-Setup
+          path: dist/ThreadsOfFatePC-Setup.exe
+          if-no-files-found: error
+      - run: python packaging/smoke.py dist/ThreadsOfFatePC-Setup.exe
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ThreadsOfFatePC-Setup
+      - run: |
+          printf '%s\n' 'Download `ThreadsOfFatePC-Setup.exe` below and run it. You need your own disc image of Threads of Fate (USA, Canada); nothing from the game is included.' '' "SHA-256: \`$(sha256sum ThreadsOfFatePC-Setup.exe | cut -d' ' -f1)\`" > notes.md
+          gh release create "v$VERSION" ThreadsOfFatePC-Setup.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Threads of Fate PC $VERSION" --notes-file notes.md --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
