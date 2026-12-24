@@ -4,7 +4,7 @@ name: installer
 on:
   push:
     branches: [main]
-    paths-ignore: ["*.md", ".github/ISSUE_TEMPLATE/**", ".github/*.md"]
+    paths-ignore: ["*.md", "docs/**", ".github/ISSUE_TEMPLATE/**", ".github/*.md"]
   pull_request:
 permissions:
   contents: read
