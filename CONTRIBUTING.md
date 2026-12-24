@@ -1,44 +1,54 @@
 # Contributing
 
-Bug reports, fixes and new features are welcome. You do not need to ask first, but for a big change an issue saves work.
+Bug reports, corrections and new features are welcome. You do not have to ask first. For a large change, open an issue before you start.
 
 ## The rules
 
-1. **Nothing from the game.** No disc images, extracted files, textures, sound, game text, translated or decompiled code, saves, save states or memory dumps, in the change or in the discussion. Your own code that reads such things from the player's disc is fine.
-2. **Only code you may give away.** Your pull request is under this project's [MIT License](LICENSE). Do not copy or closely rewrite code from emulators such as DuckStation, Mednafen or PCSX: their licenses do not allow it here. Hardware documentation such as [psx-spx](https://psx-spx.consoledev.net/) is fine as a source. If you add someone else's code, say where it is from and add its license to `LICENSES/`.
-3. **Say what you tested**, on which Windows version and graphics card.
+1. **Do not send anything from the game.** This rule includes disc images, extracted files, textures, sound, text, translated code, saves, save states and memory dumps. It applies to the change and to the discussion. You may send your own code that reads these things from the player's disc.
+2. **Send only code that you may give away.** Your pull request gets the [MIT License](LICENSE) of this project.
+   - Do not copy or closely rewrite code from emulators such as DuckStation, Mednafen or PCSX. Their licenses do not permit it.
+   - You may use hardware documentation such as [psx-spx](https://psx-spx.consoledev.net/).
+   - If you add code from another person, say where it is from and put its license in `LICENSES/`.
+3. **Say what you tested.** Give the Windows version and the graphics card.
 
-AI tools are fine to use. You answer for the result.
+You may use AI tools. You are responsible for the result.
 
 ## Where things are
 
-| Folder | What it holds |
+| Folder | Holds |
 |---|---|
 | `engine/` | The installer, the translator and the mod tools (Python) |
-| `runtime/native/` | The program the translated game runs in (C) |
-| `runtime/native/shaders/` | Shader source (HLSL). `runtime/gen/` holds it compiled |
-| `recipe/` | Where the game's functions start and end. Addresses only |
-| `packaging/` | Makes the installer: pinned downloads, and the `.exe` of a release |
+| `runtime/native/` | The program that runs the translated game (C) |
+| `runtime/native/shaders/` | The shader source (HLSL). `runtime/gen/` holds the compiled shaders. |
+| `recipe/` | The start and end address of each game function |
+| `packaging/` | The scripts that make the installer |
+| `docs/art/` | The pictures of the README. They are original work. |
 
-`recipe/`, `runtime/gen/`, `runtime/stub/` and `engine/winter/` are made by tools outside this repository. Please describe a change to them in an issue instead.
+Tools outside this repository make `recipe/`, `runtime/gen/`, `runtime/stub/`, `engine/winter/` and `docs/art/`. To change one of them, open an issue.
 
 ## Build and try a change
 
-You need Windows and Python 3.12 or newer. In your checkout:
+You need Windows and Python 3.12 or newer. Do these steps in your checkout:
 
-1. `python packaging/package.py C:\tof-build` makes the complete installer folder. The first time it downloads the compiler, Python, SDL and the upscaler, about 210 MB, from their makers.
-2. `C:\tof-build\app\Install.cmd` opens the setup. Without a window: `C:\tof-build\app\python\python.exe -E -s C:\tof-build\app\engine\setup.py "your disc.bin" --to "a folder" --yes`
+1. Make the installer folder: `python packaging/package.py C:\tof-build`. The first run downloads about 210 MB: the compiler, Python, SDL and the upscaler.
+2. Open Setup: `C:\tof-build\app\Install.cmd`.
 
-Run both again after a change.
+To install without a window, run this command:
 
-Before you open the pull request, run `python leakcheck.py text .` in your checkout. GitHub runs it too, and builds a test `.exe` that you can download from the pull request's checks.
+```powershell
+C:\tof-build\app\python\python.exe -E -s C:\tof-build\app\engine\setup.py "your disc.bin" --to "a folder" --yes
+```
+
+After each change, do both steps again.
+
+Before you open a pull request, run `python leakcheck.py text .` in your checkout. GitHub runs the same check. It also builds a test `.exe` that you can download from the checks of the pull request.
 
 ## What happens to a pull request
 
-The work on this project happens in a private repository, because it also holds research on the game that cannot be shared. This one is filled from it. So a pull request takes these steps:
+The main work is in a private repository, because it holds research that nobody may share. This public repository is a copy of a part of it.
 
-1. It is reviewed here.
-2. The change is tried in the private repository, with tests that need the disc.
-3. If it works, it is merged there, and then your pull request is merged here, under your name. That makes a new release by itself.
+1. We review your pull request here.
+2. We try the change in the private repository, with tests that need the disc.
+3. If it works, we merge it there. Then we merge your pull request here, under your name. The merge makes a new release.
 
-If it does not work out, you get the reason here. This is a hobby project, so an answer can take a while.
+If it does not work, we tell you why. This is a hobby project, so an answer can take some time.
